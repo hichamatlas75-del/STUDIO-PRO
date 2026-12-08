@@ -207,7 +207,7 @@ test('mode 100% hors-ligne : assets locaux présents et aucun CDN dans index.htm
     }
 });
 
-test('Banque de gabarits InDesign : 29 modèles valides, constructibles et normalisés', () => {
+test('Banque de gabarits InDesign : 31 modèles valides, constructibles et normalisés', () => {
     const rootDir = path.join(__dirname, '..');
     const illCode = fs.readFileSync(path.join(rootDir, 'js', 'illustrations-pack.js'), 'utf8');
     vm.runInContext(illCode + '\n;this.__exp.InDesignIllustrationsPack = InDesignIllustrationsPack;', ctx);
@@ -216,7 +216,7 @@ test('Banque de gabarits InDesign : 29 modèles valides, constructibles et norma
 
     const { InDesignTemplatesBank, InDesignIllustrationsPack, FORMAT_PRESETS } = ctx.__exp;
     assert.ok(InDesignTemplatesBank, 'InDesignTemplatesBank doit être défini');
-    assert.strictEqual(InDesignTemplatesBank.templates.length, 29, 'La banque doit contenir 29 gabarits');
+    assert.strictEqual(InDesignTemplatesBank.templates.length, 31, 'La banque doit contenir 31 gabarits');
 
     const validCategories = new Set(InDesignTemplatesBank.categories.map(c => c.id));
     const validTypes = new Set([

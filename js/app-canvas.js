@@ -579,6 +579,7 @@ Object.assign(InMenuStudioApp.prototype, {
             content.style.color = obj.color || '#1e293b';
             content.style.textAlign = obj.align || obj.textAlign || 'left';
             content.style.fontWeight = obj.fontWeight || (obj.type === 'title_heading' ? '700' : '500');
+            content.style.fontStyle = obj.fontStyle === 'italic' ? 'italic' : 'normal';
             content.className += ' whitespace-pre-line';
             content.title = 'Double-cliquez pour modifier ce texte directement sur le canevas';
             content.textContent = obj.text ?? obj.customName ?? obj.content ?? '';

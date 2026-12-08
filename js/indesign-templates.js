@@ -3,7 +3,7 @@
  * BANQUE DE GABARITS & MODÈLES PROFESSIONNELS CLONE ADOBE INDESIGN CC
  * InMenu Studio Pro - Module de Gabarits Éditoriaux PAO Haute Précision
  *
- * Contient 29 modèles professionnels de menus livrets 34×30 cm, flyers A4,
+ * Contient 31 modèles professionnels de menus livrets 34×30 cm, flyers A4,
  * sets de table A4 paysage, dépliants 3 volets, chevalets A5, salons de thé,
  * pizzerias/street-food et gabarits maîtres vierges, configurés avec la rigueur
  * typographique et géométrique d'Adobe InDesign CC (grilles, filets doubles,
@@ -13,7 +13,7 @@
 
 const InDesignTemplatesBank = {
     categories: [
-        { id: 'all', name: 'Tous les Gabarits (29)', icon: 'fa-shapes' },
+        { id: 'all', name: 'Tous les Gabarits (31)', icon: 'fa-shapes' },
         { id: 'menu_livret', name: 'Menus Livrets 2 Volets (34×30)', icon: 'fa-book-open' },
         { id: 'cafe_patisserie', name: 'Salon de Thé, Café & Pâtisserie', icon: 'fa-mug-saucer' },
         { id: 'street_urban', name: 'Trattoria, Street Food, Sushi & Grill', icon: 'fa-burger' },
@@ -572,6 +572,228 @@ const InDesignTemplatesBank = {
                 } else {
                     engine.setFormat('flyer_a4_portrait', true);
                     buildFace(engine.faces[0]);
+                }
+            }
+        },
+
+        // ====================================================================
+        // 8b. AURORA CAFÉ & LOUNGE — Bandeau vert forêt & or (A4 Portrait)
+        // ====================================================================
+        {
+            id: 'aurora_cafe_lounge_a4',
+            name: 'Aurora Café & Lounge (Vert Forêt & Or, A4)',
+            subtitle: 'Format A4 210 × 297 mm • Bandeau latéral vert forêt avec logo, slogan script & photo en arche • Coffee / Non-Coffee en 2 colonnes, Food & Desserts avec photos.',
+            category: 'cafe_patisserie',
+            format: 'flyer_a4_portrait',
+            badge: 'Café Lounge A4',
+            badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+            colors: ['#1b3a2b', '#c8a96a', '#f6efe1'],
+            icon: 'fa-mug-saucer',
+            builder(engine, mode = 'new_project') {
+                const GREEN = '#1b3a2b';
+                const GOLD = '#c8a96a';
+                const CREAM = '#f6efe1';
+                const DESC = '#6b6250';
+                const dish = (x, y, w, name, desc, price, h = 11, size = 8) => ({
+                    type: 'dish_item', x, y, w, h, customName: name, customDesc: desc, customPrice: price,
+                    fontSizePt: size, color: GREEN, priceColor: GREEN, descColor: DESC, dotsColor: GOLD
+                });
+
+                const buildFace = (face) => {
+                    face.name = 'Aurora Café & Lounge — Menu A4';
+                    face.bgColor = CREAM;
+                    face.objects = [
+                        // ---------- Bandeau latéral vert forêt ----------
+                        { type: 'frame', x: 0, y: 0, w: 72, h: 297, backgroundColor: GREEN, borderColor: 'transparent' },
+                        { type: 'frame', x: 4, y: 4, w: 64, h: 289, borderColor: GOLD, borderWidthPt: 0.6, backgroundColor: 'transparent', opacity: 0.8 },
+                        { type: 'illustration', illustrationId: 'coffee_cup_steam', x: 25, y: 14, w: 22, h: 20, color: GOLD },
+                        { type: 'title_heading', x: 6, y: 37, w: 60, h: 14, customName: 'AURORA', fontFamily: 'Cinzel', fontSizePt: 26, color: GOLD, align: 'center', letterSpacing: 0.05 },
+                        { type: 'category_header', x: 6, y: 52, w: 60, h: 6, customName: 'CAFÉ & LOUNGE', fontFamily: 'Montserrat', fontSizePt: 7.5, color: GOLD, align: 'center', letterSpacing: 0.25 },
+                        { type: 'illustration', illustrationId: 'indesign_rule_diamond', x: 14, y: 60, w: 44, h: 4, color: GOLD, opacity: 0.9 },
+                        { type: 'text', x: 6, y: 74, w: 60, h: 22, text: 'Good Coffee\nGreat Moments', fontFamily: 'Cormorant Garamond', fontSizePt: 18, fontStyle: 'italic', fontWeight: '500', color: '#eadcb8', align: 'center', lineHeight: 1.15 },
+                        { type: 'frame', x: 28, y: 100, w: 16, h: 0.4, backgroundColor: GOLD, borderColor: 'transparent' },
+                        { type: 'text', x: 8, y: 106, w: 56, h: 34, text: 'Plongez dans un univers d’arômes\nriches, d’ambiance chaleureuse\net de saveurs inoubliables.\nPréparé avec passion,\nservi avec amour.', fontFamily: 'Cormorant Garamond', fontSizePt: 10, fontWeight: '500', color: '#f1ece0', align: 'center', lineHeight: 1.4 },
+                        { type: 'illustration', illustrationId: 'indesign_flourish_crest', x: 30, y: 143, w: 12, h: 5, color: GOLD },
+                        { type: 'photo', name: 'Photo : Latte Art', x: 9, y: 150, w: 54, h: 60, maskShape: 'arch', radius: 3, borderColor: GOLD, borderWidth: 1.2, imageUrl: '', caption: '' },
+                        { type: 'category_header', x: 6, y: 222, w: 60, h: 6, customName: 'HORAIRES D’OUVERTURE', fontFamily: 'Montserrat', fontSizePt: 7.5, fontWeight: '600', color: GOLD, align: 'center', letterSpacing: 0.12 },
+                        { type: 'text', x: 6, y: 229, w: 60, h: 12, text: 'Lundi – Dimanche\n08h00 – 22h00', fontFamily: 'Montserrat', fontSizePt: 8, color: '#f1ece0', align: 'center', lineHeight: 1.45 },
+                        { type: 'text', x: 6, y: 245, w: 60, h: 6, text: '@aurora.cafe  •  aurora-cafe.fr', fontFamily: 'Montserrat', fontSizePt: 6.5, color: GOLD, align: 'center' },
+                        { type: 'text', x: 6, y: 256, w: 60, h: 18, text: 'Merci de nous\navoir choisis !', fontFamily: 'Cormorant Garamond', fontSizePt: 15, fontStyle: 'italic', fontWeight: '500', color: '#eadcb8', align: 'center', lineHeight: 1.15 },
+                        { type: 'illustration', illustrationId: 'wheat_ear_golden', x: 28, y: 276, w: 16, h: 14, color: GOLD, opacity: 0.6 },
+
+                        // ---------- En-tête MENU ----------
+                        { type: 'frame', x: 76, y: 6, w: 128, h: 285, borderColor: GOLD, borderWidthPt: 0.5, backgroundColor: 'transparent', opacity: 0.7 },
+                        { type: 'illustration', illustrationId: 'indesign_rule_floral', x: 172, y: 10, w: 28, h: 8, color: GOLD, opacity: 0.5 },
+                        { type: 'title_heading', x: 80, y: 13, w: 120, h: 18, customName: 'MENU', fontFamily: 'Playfair Display', fontSizePt: 36, fontWeight: '600', color: GREEN, align: 'center', letterSpacing: 0.18 },
+                        { type: 'illustration', illustrationId: 'indesign_rule_diamond', x: 110, y: 33, w: 60, h: 4, color: GOLD },
+                        { type: 'category_header', x: 80, y: 39, w: 120, h: 6, customName: 'SIROTER • SAVOURER • SE DÉTENDRE', fontFamily: 'Montserrat', fontSizePt: 7, color: GREEN, align: 'center', letterSpacing: 0.25 },
+
+                        // ---------- Coffee ----------
+                        { type: 'illustration', illustrationId: 'coffee_cup_steam', x: 104, y: 48, w: 10, h: 8, color: GOLD },
+                        { type: 'title_heading', x: 80, y: 56, w: 58, h: 8, customName: 'COFFEE', fontFamily: 'Cinzel', fontSizePt: 11, color: GREEN, align: 'center' },
+                        { type: 'illustration', illustrationId: 'indesign_rule_dots_minimal', x: 96, y: 64, w: 26, h: 3, color: GOLD },
+                        dish(80, 69, 58, 'Espresso', 'Corsé et intense', '2,50 €'),
+                        dish(80, 81, 58, 'Americano', 'Espresso allongé d’eau chaude', '3,00 €'),
+                        dish(80, 93, 58, 'Cappuccino', 'Espresso & lait moussé', '3,80 €'),
+                        dish(80, 105, 58, 'Latte', 'Espresso doux au lait', '4,00 €'),
+                        dish(80, 117, 58, 'Mocha', 'Chocolat & café gourmand', '4,30 €'),
+                        dish(80, 129, 58, 'Caramel Macchiato', 'Caramel, lait & espresso', '4,50 €'),
+
+                        // Séparateur vertical
+                        { type: 'frame', x: 141.8, y: 52, w: 0.4, h: 88, backgroundColor: GOLD, borderColor: 'transparent', opacity: 0.8 },
+                        { type: 'illustration', illustrationId: 'indesign_corner_rosette', x: 139, y: 90, w: 6, h: 6, color: GOLD },
+
+                        // ---------- Non-Coffee ----------
+                        { type: 'illustration', illustrationId: 'cocktail_martini_twist', x: 170, y: 48, w: 10, h: 8, color: GOLD },
+                        { type: 'title_heading', x: 146, y: 56, w: 56, h: 8, customName: 'NON-COFFEE', fontFamily: 'Cinzel', fontSizePt: 11, color: GREEN, align: 'center' },
+                        { type: 'illustration', illustrationId: 'indesign_rule_dots_minimal', x: 161, y: 64, w: 26, h: 3, color: GOLD },
+                        dish(146, 69, 56, 'Chocolat Chaud', 'Douceur chocolatée', '3,80 €'),
+                        dish(146, 81, 56, 'Matcha Latte', 'Thé vert onctueux', '4,30 €'),
+                        dish(146, 93, 56, 'Thé Glacé', 'Rafraîchissant & vivifiant', '3,50 €'),
+                        dish(146, 105, 56, 'Citronnade', 'Fraîche & acidulée', '3,20 €'),
+                        dish(146, 117, 56, 'Smoothie Fraise', 'Doux & fruité', '4,50 €'),
+                        dish(146, 129, 56, 'Blueberry Cooler', 'Glacé & désaltérant', '4,50 €'),
+
+                        // ---------- Food ----------
+                        { type: 'illustration', illustrationId: 'cloche_prestige', x: 118, y: 144, w: 12, h: 8, color: GOLD },
+                        { type: 'title_heading', x: 80, y: 152, w: 88, h: 8, customName: 'FOOD', fontFamily: 'Cinzel', fontSizePt: 11, color: GREEN, align: 'center' },
+                        { type: 'illustration', illustrationId: 'indesign_rule_dots_minimal', x: 111, y: 160, w: 26, h: 3, color: GOLD },
+                        dish(80, 165, 42, 'Club Sandwich Veggie', 'Grillé, servi avec frites', '9,50 €', 11, 7.5),
+                        dish(80, 177, 42, 'Pâtes au Pesto', 'Pesto de basilic crémeux', '11,00 €', 11, 7.5),
+                        dish(80, 189, 42, 'Pizza Margherita', 'Tomate & mozzarella', '12,00 €', 11, 7.5),
+                        dish(126, 165, 42, 'Frites Peri Peri', 'Épicées & croustillantes', '5,50 €', 11, 7.5),
+                        dish(126, 177, 42, 'Pain à l’Ail', 'Toasté au beurre d’ail', '4,50 €', 11, 7.5),
+                        dish(126, 189, 42, 'Nachos Fromage', 'Sauce cheddar fondante', '7,50 €', 11, 7.5),
+                        { type: 'photo', name: 'Photo : Pâtes au pesto', x: 171, y: 146, w: 37, h: 52, maskShape: 'rounded', radius: 4, borderColor: 'transparent', borderWidth: 0, imageUrl: '', caption: '' },
+
+                        // ---------- Desserts ----------
+                        { type: 'photo', name: 'Photo : Gâteau chocolat', x: 76, y: 205, w: 47, h: 54, maskShape: 'rounded', radius: 4, borderColor: 'transparent', borderWidth: 0, imageUrl: '', caption: '' },
+                        { type: 'illustration', illustrationId: 'layer_cake_festive', x: 128, y: 206, w: 10, h: 8, color: GOLD },
+                        { type: 'title_heading', x: 140, y: 206, w: 60, h: 8, customName: 'DESSERTS', fontFamily: 'Cinzel', fontSizePt: 11, color: GREEN, align: 'left' },
+                        { type: 'illustration', illustrationId: 'indesign_rule_dots_minimal', x: 140, y: 214, w: 26, h: 3, color: GOLD },
+                        dish(128, 218, 74, 'Fondant au Chocolat', 'Cœur coulant tiède', '6,50 €', 10.5),
+                        dish(128, 229.5, 74, 'Cheesecake', 'Crémeux & généreux', '6,00 €', 10.5),
+                        dish(128, 241, 74, 'Tiramisu', 'Recette italienne classique', '6,00 €', 10.5),
+                        dish(128, 252.5, 74, 'Brownie & Glace', 'Brownie tiède, glace vanille', '6,50 €', 10.5),
+
+                        // ---------- Citation ----------
+                        { type: 'frame', x: 96, y: 268, w: 74, h: 16, borderColor: GOLD, borderWidthPt: 0.6, backgroundColor: 'transparent', borderRadius: 2 },
+                        { type: 'text', x: 98, y: 270, w: 70, h: 12, text: '« La bonne cuisine est le socle\ndu vrai bonheur. »', fontFamily: 'Cormorant Garamond', fontSizePt: 10, fontStyle: 'italic', fontWeight: '500', color: GREEN, align: 'center', lineHeight: 1.3 },
+                        { type: 'illustration', illustrationId: 'wheat_ear_golden', x: 182, y: 264, w: 20, h: 24, color: GREEN, opacity: 0.55 }
+                    ];
+                };
+
+                if (mode === 'single_face') {
+                    buildFace(engine.currentFace || engine.faces[0]);
+                } else {
+                    engine.setFormat('flyer_a4_portrait', true);
+                    buildFace(engine.faces[0]);
+                }
+            }
+        },
+
+        // ====================================================================
+        // 8c. CULINARY DELIGHTS — Livret photo 2 volets (340×300 mm)
+        // ====================================================================
+        {
+            id: 'culinary_delights_photo_34x30',
+            name: 'Culinary Delights — Livret Photo Gourmand',
+            subtitle: 'Livre 2 volets 340 × 300 mm • Mise en page magazine riche en photos (grille mosaïque), sections Grillades, Burgers, Pâtes & Desserts sur fond crème.',
+            category: 'menu_livret',
+            format: 'menu_34x30',
+            badge: 'Photo Magazine',
+            badgeColor: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
+            colors: ['#f4ede1', '#2b2420', '#a16207'],
+            icon: 'fa-camera',
+            builder(engine, mode = 'new_project') {
+                const INK = '#2b2420';
+                const ACCENT = '#a16207';
+                const BG = '#f4ede1';
+                const photo = (name, x, y, w, h) => ({ type: 'photo', name: `Photo : ${name}`, x, y, w, h, maskShape: 'rounded', radius: 1.5, borderColor: 'transparent', borderWidth: 0, imageUrl: '', caption: '' });
+                const dish = (x, y, w, name, desc, price, h = 12) => ({
+                    type: 'dish_item', x, y, w, h, customName: name, customDesc: desc, customPrice: price,
+                    fontSizePt: 8.5, color: INK, priceColor: ACCENT, descColor: '#78716c'
+                });
+                const heading = (x, y, w, text, align = 'left') => ({ type: 'title_heading', x, y, w, h: 8, customName: text, fontFamily: 'Playfair Display', fontSizePt: 12, color: INK, align });
+
+                const buildCover = (face) => {
+                    face.name = 'Feuille 1 — Recto (Dos & Couverture)';
+                    face.bgColor = BG;
+                    face.objects = [
+                        // Dos
+                        { type: 'frame', x: 10, y: 10, w: 150, h: 280, borderColor: INK, borderWidthPt: 0.6, backgroundColor: 'transparent' },
+                        heading(20, 40, 130, 'INFORMATIONS PRATIQUES', 'center'),
+                        { type: 'illustration', illustrationId: 'indesign_rule_double', x: 45, y: 51, w: 80, h: 4, color: ACCENT },
+                        { type: 'text', x: 20, y: 62, w: 130, h: 30, text: 'Ouvert du mardi au dimanche\nDéjeuner 12h00 – 14h30 • Dîner 19h00 – 23h00\n\nRéservations : 01 23 45 67 89', fontFamily: 'Montserrat', fontSizePt: 8.5, color: INK, align: 'center', lineHeight: 1.5 },
+                        photo('Ambiance salle', 20, 110, 130, 90),
+                        { type: 'illustration', illustrationId: 'badge_fait_maison_pro', x: 70, y: 214, w: 30, h: 30, color: ACCENT },
+                        { type: 'text', x: 20, y: 262, w: 130, h: 14, text: '12, rue des Gourmets • 75000 Paris\nwww.culinary-delights.fr', fontFamily: 'Montserrat', fontSizePt: 7.5, color: '#78716c', align: 'center', lineHeight: 1.4 },
+                        // Couverture
+                        { type: 'frame', x: 180, y: 10, w: 150, h: 280, borderColor: INK, borderWidthPt: 0.6, backgroundColor: 'transparent' },
+                        { type: 'category_header', x: 190, y: 24, w: 130, h: 6, customName: 'RESTAURANT • GRILL • PÂTISSERIE', fontFamily: 'Montserrat', fontSizePt: 7, color: ACCENT, align: 'center', letterSpacing: 0.2 },
+                        { type: 'title_heading', x: 190, y: 34, w: 130, h: 30, customName: 'CULINARY\nDELIGHTS', fontFamily: 'Playfair Display', fontSizePt: 28, color: INK, align: 'center', lineHeight: 1.1 },
+                        { type: 'illustration', illustrationId: 'indesign_rule_diamond', x: 215, y: 68, w: 80, h: 5, color: ACCENT },
+                        photo('Plat signature', 190, 80, 130, 150),
+                        { type: 'title_heading', x: 190, y: 242, w: 130, h: 10, customName: 'LA CARTE', fontFamily: 'Cinzel', fontSizePt: 14, color: INK, align: 'center', letterSpacing: 0.3 },
+                        { type: 'category_header', x: 190, y: 256, w: 130, h: 6, customName: 'Saveurs généreuses, produits frais', fontFamily: 'Playfair Display', fontSizePt: 9, color: '#78716c', align: 'center' }
+                    ];
+                };
+
+                const buildInterior = (face) => {
+                    face.name = 'Feuille 1 — Verso (La Carte en Photos)';
+                    face.bgColor = BG;
+                    face.objects = [
+                        // ===== Volet gauche : Cuisine du monde =====
+                        { type: 'frame', x: 8, y: 8, w: 154, h: 284, borderColor: INK, borderWidthPt: 0.5, backgroundColor: 'transparent', opacity: 0.6 },
+                        { type: 'category_header', x: 14, y: 12, w: 142, h: 5, customName: 'CUISINE OCCIDENTALE', fontFamily: 'Montserrat', fontSizePt: 6.5, color: ACCENT, align: 'center', letterSpacing: 0.3 },
+                        { type: 'title_heading', x: 14, y: 18, w: 142, h: 12, customName: 'SAVEURS DU GRILL', fontFamily: 'Playfair Display', fontSizePt: 18, color: INK, align: 'center' },
+                        photo('Entrecôte grillée', 14, 33, 142, 72),
+                        photo('Toasts & sauces', 14, 109, 52, 42),
+                        photo('Pâtes aux crevettes', 70, 109, 86, 42),
+                        heading(14, 157, 72, 'GRILLADES & STEAKS'),
+                        { type: 'illustration', illustrationId: 'indesign_rule_dots_minimal', x: 14, y: 165, w: 40, h: 3, color: ACCENT },
+                        dish(14, 170, 72, 'Entrecôte 300 g', 'Sauce au poivre, frites maison', '26 €'),
+                        dish(14, 183, 72, 'Faux-filet Black Angus', 'Beurre maître d’hôtel', '24 €'),
+                        dish(14, 196, 72, 'Côtelettes d’agneau', 'Jus au thym, légumes rôtis', '23 €'),
+                        dish(14, 209, 72, 'Brochette du boucher', 'Marinade aux herbes', '19 €'),
+                        photo('Accompagnements', 90, 157, 66, 64),
+                        photo('Velouté maison', 14, 226, 60, 48),
+                        photo('Linguine aux gambas', 78, 226, 78, 48),
+                        { type: 'title_heading', x: 14, y: 279, w: 142, h: 9, customName: 'CULINARY DELIGHTS', fontFamily: 'Cinzel', fontSizePt: 11, color: INK, align: 'center', letterSpacing: 0.2 },
+
+                        // ===== Volet droit : Spécialités & Desserts =====
+                        { type: 'frame', x: 178, y: 8, w: 154, h: 284, borderColor: INK, borderWidthPt: 0.5, backgroundColor: 'transparent', opacity: 0.6 },
+                        { type: 'category_header', x: 184, y: 12, w: 142, h: 5, customName: 'SPÉCIALITÉS DE LA MAISON', fontFamily: 'Montserrat', fontSizePt: 6.5, color: ACCENT, align: 'center', letterSpacing: 0.3 },
+                        { type: 'title_heading', x: 184, y: 18, w: 142, h: 12, customName: 'BURGERS & PÂTES', fontFamily: 'Playfair Display', fontSizePt: 18, color: INK, align: 'center' },
+                        photo('Antipasti', 184, 33, 45, 28),
+                        photo('Salade', 233, 33, 45, 28),
+                        photo('Pâtes fraîches', 282, 33, 44, 28),
+                        photo('Burger signature', 184, 65, 142, 56),
+                        heading(184, 127, 88, 'BURGERS GOURMETS'),
+                        { type: 'illustration', illustrationId: 'indesign_rule_dots_minimal', x: 184, y: 135, w: 40, h: 3, color: ACCENT },
+                        dish(184, 140, 88, 'Le Classique', 'Bœuf, cheddar, oignons confits', '16 €'),
+                        dish(184, 153, 88, 'Le Montagnard', 'Raclette, lard fumé, sauce maison', '18 €'),
+                        dish(184, 166, 88, 'Le Veggie', 'Galette de légumes, avocat', '15 €'),
+                        photo('Burger', 276, 127, 50, 50),
+                        heading(184, 183, 88, 'PÂTES FRAÎCHES'),
+                        { type: 'illustration', illustrationId: 'indesign_rule_dots_minimal', x: 184, y: 191, w: 40, h: 3, color: ACCENT },
+                        dish(184, 196, 88, 'Spaghetti Carbonara', 'Guanciale, pecorino, jaune d’œuf', '15 €'),
+                        dish(184, 209, 88, 'Linguine aux Gambas', 'Ail, persil, piment doux', '19 €'),
+                        photo('Spaghetti & burger', 276, 183, 50, 42),
+                        { type: 'frame', x: 184, y: 230, w: 142, h: 56, backgroundColor: '#ebe1cf', borderColor: ACCENT, borderWidthPt: 0.6, borderRadius: 2 },
+                        heading(190, 233, 130, 'DESSERTS', 'center'),
+                        dish(192, 243, 126, 'Moelleux au chocolat', 'Cœur coulant, glace vanille', '8 €'),
+                        dish(192, 256, 126, 'Crème brûlée', 'Vanille Bourbon', '7 €'),
+                        dish(192, 269, 126, 'Tarte du moment', 'Selon l’humeur du chef', '7 €')
+                    ];
+                };
+
+                if (mode === 'single_face') {
+                    buildInterior(engine.currentFace || engine.faces[0]);
+                } else {
+                    engine.setFormat('menu_34x30', true);
+                    buildCover(engine.faces[0]);
+                    if (engine.faces[1]) buildInterior(engine.faces[1]);
                 }
             }
         },

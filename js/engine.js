@@ -898,7 +898,7 @@ class DocumentEngine {
             if (o.flipV !== undefined) o.flipV = Boolean(o.flipV);
 
             ['type', 'name', 'text', 'title', 'subtitle', 'caption', 'category', 'dishId', 'fontFamily', 'titleFont', 'priceFont',
-             'fontWeight', 'align', 'bgColor', 'borderColor', 'color', 'textColor', 'titleColor', 'descColor', 'priceColor',
+             'fontWeight', 'fontStyle', 'align', 'bgColor', 'borderColor', 'color', 'textColor', 'titleColor', 'descColor', 'priceColor',
              'imageUrl', 'customName', 'customDesc', 'customPrice', 'svgKey', 'illustrationId', 'groupId',
              'filterPreset', 'maskShape', 'qrText', 'iconId', 'leaderStyle', 'threadedFromId', 'threadedToId']
                 .forEach(prop => {

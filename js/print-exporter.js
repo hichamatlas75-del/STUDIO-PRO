@@ -738,7 +738,8 @@ class PrintExporter {
                     const align = obj.align || obj.textAlign || 'left';
                     const lineHeightMult = Number(obj.lineHeight || (this.engine.typography && this.engine.typography.lineHeight) || 1.35);
                     ctx.fillStyle = obj.color || '#1e293b';
-                    ctx.font = `${weight} ${fontPx}px "${family}", ${fallback}`;
+                    const fStyle = obj.fontStyle === 'italic' ? 'italic ' : '';
+                    ctx.font = `${fStyle}${weight} ${fontPx}px "${family}", ${fallback}`;
                     ctx.textBaseline = 'top';
 
                     const rawText = obj.text ?? obj.customName ?? obj.content ?? '';
