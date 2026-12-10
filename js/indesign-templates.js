@@ -587,10 +587,10 @@ const InDesignTemplatesBank = {
             format: 'flyer_a4_portrait',
             badge: 'Café Lounge A4',
             badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
-            colors: ['#1b3a2b', '#c8a96a', '#f6efe1'],
+            colors: ['#082013', '#c8a96a', '#f6efe1'],
             icon: 'fa-mug-saucer',
             builder(engine, mode = 'new_project') {
-                const GREEN = '#1b3a2b';
+                const GREEN = '#082013';
                 const GOLD = '#c8a96a';
                 const CREAM = '#f6efe1';
                 const DESC = '#6b6250';
@@ -606,7 +606,9 @@ const InDesignTemplatesBank = {
                         // ---------- Bandeau latéral vert forêt ----------
                         { type: 'frame', x: 0, y: 0, w: 72, h: 297, backgroundColor: GREEN, borderColor: 'transparent' },
                         { type: 'frame', x: 4, y: 4, w: 64, h: 289, borderColor: GOLD, borderWidthPt: 0.6, backgroundColor: 'transparent', opacity: 0.8 },
+                        { type: 'illustration', illustrationId: 'olive_branch_corner_tl', x: 0, y: 0, w: 36, h: 39, color: '#646d50' },
                         { type: 'illustration', illustrationId: 'coffee_cup_steam', x: 25, y: 14, w: 22, h: 20, color: GOLD },
+                        { type: 'illustration', illustrationId: 'olive_branch_gold_line', x: 45, y: 26, w: 12, h: 9, color: GOLD, flipH: true, opacity: 0.9 },
                         { type: 'title_heading', x: 6, y: 37, w: 60, h: 14, customName: 'AURORA', fontFamily: 'Cinzel', fontSizePt: 26, color: GOLD, align: 'center', letterSpacing: 0.05 },
                         { type: 'category_header', x: 6, y: 52, w: 60, h: 6, customName: 'CAFÉ & LOUNGE', fontFamily: 'Montserrat', fontSizePt: 7.5, color: GOLD, align: 'center', letterSpacing: 0.25 },
                         { type: 'illustration', illustrationId: 'indesign_rule_diamond', x: 14, y: 60, w: 44, h: 4, color: GOLD, opacity: 0.9 },
@@ -619,11 +621,11 @@ const InDesignTemplatesBank = {
                         { type: 'text', x: 6, y: 229, w: 60, h: 12, text: 'Lundi – Dimanche\n08h00 – 22h00', fontFamily: 'Montserrat', fontSizePt: 8, color: '#f1ece0', align: 'center', lineHeight: 1.45 },
                         { type: 'text', x: 6, y: 245, w: 60, h: 6, text: '@aurora.cafe  •  aurora-cafe.fr', fontFamily: 'Montserrat', fontSizePt: 6.5, color: GOLD, align: 'center' },
                         { type: 'text', x: 6, y: 256, w: 60, h: 18, text: 'Merci de nous\navoir choisis !', fontFamily: 'Cormorant Garamond', fontSizePt: 15, fontStyle: 'italic', fontWeight: '500', color: '#eadcb8', align: 'center', lineHeight: 1.15 },
-                        { type: 'illustration', illustrationId: 'wheat_ear_golden', x: 28, y: 276, w: 16, h: 14, color: GOLD, opacity: 0.6 },
+                        { type: 'illustration', illustrationId: 'olive_branch_corner_bl', x: 0, y: 258, w: 36, h: 39, color: '#646d50' },
 
                         // ---------- En-tête MENU ----------
                         { type: 'frame', x: 76, y: 6, w: 128, h: 285, borderColor: GOLD, borderWidthPt: 0.5, backgroundColor: 'transparent', opacity: 0.7 },
-                        { type: 'illustration', illustrationId: 'indesign_rule_floral', x: 172, y: 10, w: 28, h: 8, color: GOLD, opacity: 0.5 },
+                        { type: 'illustration', illustrationId: 'olive_branch_gold_line', x: 170, y: 5, w: 38, h: 30, color: GOLD, opacity: 0.65 },
                         { type: 'title_heading', x: 80, y: 13, w: 120, h: 18, customName: 'MENU', fontFamily: 'Playfair Display', fontSizePt: 36, fontWeight: '600', color: GREEN, align: 'center', letterSpacing: 0.18 },
                         { type: 'illustration', illustrationId: 'indesign_rule_diamond', x: 110, y: 33, w: 60, h: 4, color: GOLD },
                         { type: 'category_header', x: 80, y: 39, w: 120, h: 6, customName: 'SIROTER • SAVOURER • SE DÉTENDRE', fontFamily: 'Montserrat', fontSizePt: 7, color: GREEN, align: 'center', letterSpacing: 0.25 },
@@ -679,7 +681,7 @@ const InDesignTemplatesBank = {
                         // ---------- Citation ----------
                         { type: 'frame', x: 96, y: 268, w: 74, h: 16, borderColor: GOLD, borderWidthPt: 0.6, backgroundColor: 'transparent', borderRadius: 2 },
                         { type: 'text', x: 98, y: 270, w: 70, h: 12, text: '« La bonne cuisine est le socle\ndu vrai bonheur. »', fontFamily: 'Cormorant Garamond', fontSizePt: 10, fontStyle: 'italic', fontWeight: '500', color: GREEN, align: 'center', lineHeight: 1.3 },
-                        { type: 'illustration', illustrationId: 'wheat_ear_golden', x: 182, y: 264, w: 20, h: 24, color: GREEN, opacity: 0.55 }
+                        { type: 'illustration', illustrationId: 'olive_branch_corner_br', x: 162, y: 252, w: 48, h: 45, color: '#646d50' }
                     ];
                 };
 

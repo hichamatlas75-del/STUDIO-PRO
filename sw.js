@@ -1,9 +1,9 @@
 /* ==========================================================================
    InMenu Studio Pro — Service Worker PWA (100% Hors-Ligne & Cache-First)
-   Version: 4.3.1
+   Version: 4.3.2
    ========================================================================== */
 
-const CACHE_NAME = 'inmenu-studio-pro-v4.3.1';
+const CACHE_NAME = 'inmenu-studio-pro-v4.3.2';
 
 const ASSETS_TO_CACHE = [
     './',

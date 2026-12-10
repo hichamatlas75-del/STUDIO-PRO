@@ -9,6 +9,8 @@
  * ============================================================================
  */
 
+let _svgUidCounter = 0;
+
 const InDesignIllustrationsPack = {
     categories: [
         { id: 'all', name: 'Toutes les illustrations', icon: 'fa-wand-magic-sparkles' },
@@ -123,6 +125,50 @@ const InDesignIllustrationsPack = {
             defaultColor: '#c8a96a',
             viewBox: '0 0 120 28',
             svg: '<path d="M15,6 L105,6 L100,22 L10,22 Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10,22 L0,28 L5,14 L15,6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M105,6 L115,14 L120,28 L100,22" fill="none" stroke="currentColor" stroke-width="1.2"/><polygon points="10,22 15,22 15,16" fill="currentColor" opacity="0.5"/><polygon points="105,22 100,22 100,16" fill="currentColor" opacity="0.5"/>'
+        },
+        {
+            id: 'olive_branch_corner_tl',
+            name: 'Branche d’Olivier Aquarelle (Coin Haut-Gauche)',
+            category: 'ornements',
+            tags: ['olivier', 'branche', 'rameau', 'feuille', 'botanique', 'aquarelle', 'coin', 'aurora', 'vert'],
+            defaultW: 36,
+            defaultH: 39,
+            defaultColor: '#646d50',
+            viewBox: '0 0 120 130',
+            svg: '<defs><linearGradient id="ol_tl_a" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3c4f31"/><stop offset="45%" stop-color="#697856"/><stop offset="100%" stop-color="#b4be9e"/></linearGradient><linearGradient id="ol_tl_b" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2f4228"/><stop offset="55%" stop-color="#5d6e4c"/><stop offset="100%" stop-color="#a5b18f"/></linearGradient><linearGradient id="ol_tl_c" x1="0%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#475b3b"/><stop offset="50%" stop-color="#7c8a69"/><stop offset="100%" stop-color="#c4ccb2"/></linearGradient></defs><path d="M-2,-2 C10,12 18,22 24,36 M12,14 C28,16 44,18 62,16 M18,24 C22,42 18,62 12,80" fill="none" stroke="#39492d" stroke-width="1.8" stroke-linecap="round"/><path d="M10,8 C24,-2 48,-2 64,2 C50,14 28,16 10,8 Z" fill="url(#ol_tl_b)"/><path d="M10,8 C28,12 48,10 64,2 C50,14 28,16 10,8 Z" fill="#2c3d25" opacity="0.28"/><path d="M12,8 C28,6 46,4 60,3" fill="none" stroke="#d9e0ca" stroke-width="0.7" opacity="0.65"/><path d="M18,22 C44,8 78,10 108,24 C82,38 46,38 18,22 Z" fill="url(#ol_tl_c)"/><path d="M18,22 C46,28 80,30 108,24 C82,38 46,38 18,22 Z" fill="#35482c" opacity="0.26"/><path d="M20,22 C48,20 78,22 103,24" fill="none" stroke="#e2e8d5" stroke-width="0.85" opacity="0.75"/><path d="M44,21 L54,15 M62,21 L72,16 M48,23 L58,30 M68,23 L78,29" fill="none" stroke="#dbe2cd" stroke-width="0.5" opacity="0.45"/><path d="M18,28 C44,32 66,48 80,74 C52,70 30,54 18,28 Z" fill="url(#ol_tl_a)"/><path d="M18,28 C38,44 58,58 80,74 C52,70 30,54 18,28 Z" fill="#293a22" opacity="0.3"/><path d="M20,30 C40,42 60,56 76,71" fill="none" stroke="#dce3ce" stroke-width="0.75" opacity="0.7"/><path d="M14,34 C34,54 44,80 42,108 C22,88 12,62 14,34 Z" fill="url(#ol_tl_b)"/><path d="M14,34 C24,58 32,82 42,108 C22,88 12,62 14,34 Z" fill="#26361f" opacity="0.3"/><path d="M15,37 C25,59 33,82 40,104" fill="none" stroke="#d7dec8" stroke-width="0.7" opacity="0.65"/><path d="M8,28 C22,56 24,90 12,124 C-2,94 -2,58 8,28 Z" fill="url(#ol_tl_c)"/><path d="M8,28 C12,60 12,92 12,124 C-2,94 -2,58 8,28 Z" fill="#34462a" opacity="0.28"/><path d="M8,32 C12,62 12,92 11,119" fill="none" stroke="#e2e8d5" stroke-width="0.75" opacity="0.7"/>'
+        },
+        {
+            id: 'olive_branch_corner_bl',
+            name: 'Branche d’Olivier Aquarelle (Coin Bas-Gauche)',
+            category: 'ornements',
+            tags: ['olivier', 'branche', 'rameau', 'feuille', 'botanique', 'aquarelle', 'coin', 'aurora', 'vert'],
+            defaultW: 36,
+            defaultH: 39,
+            defaultColor: '#646d50',
+            viewBox: '0 0 120 130',
+            svg: '<defs><linearGradient id="ol_bl_a" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#35482b"/><stop offset="50%" stop-color="#687855"/><stop offset="100%" stop-color="#b6c0a1"/></linearGradient><linearGradient id="ol_bl_b" x1="0%" y1="100%" x2="90%" y2="10%"><stop offset="0%" stop-color="#2c3e24"/><stop offset="55%" stop-color="#596b49"/><stop offset="100%" stop-color="#a2ae8c"/></linearGradient><linearGradient id="ol_bl_c" x1="10%" y1="100%" x2="100%" y2="20%"><stop offset="0%" stop-color="#455839"/><stop offset="55%" stop-color="#7c8b6a"/><stop offset="100%" stop-color="#c3cbb1"/></linearGradient></defs><path d="M-2,132 C10,114 20,98 30,82 M12,116 C30,112 48,110 66,112 M10,114 C12,94 16,74 22,56" fill="none" stroke="#39492d" stroke-width="1.8" stroke-linecap="round"/><path d="M10,108 C0,78 4,44 20,14 C32,44 28,78 10,108 Z" fill="url(#ol_bl_c)"/><path d="M10,108 C14,76 16,44 20,14 C32,44 28,78 10,108 Z" fill="#2e4026" opacity="0.26"/><path d="M11,103 C14,74 16,44 19,19" fill="none" stroke="#e2e8d5" stroke-width="0.75" opacity="0.7"/><path d="M16,104 C28,72 52,44 88,28 C78,62 52,90 16,104 Z" fill="url(#ol_bl_a)"/><path d="M16,104 C44,82 68,56 88,28 C78,62 52,90 16,104 Z" fill="#2a3b23" opacity="0.28"/><path d="M20,100 C42,78 64,54 83,32" fill="none" stroke="#e1e7d4" stroke-width="0.85" opacity="0.75"/><path d="M40,80 L42,68 M56,64 L58,52 M46,76 L58,74 M62,60 L72,58" fill="none" stroke="#dce3ce" stroke-width="0.5" opacity="0.45"/><path d="M20,112 C48,92 80,82 110,86 C86,108 54,118 20,112 Z" fill="url(#ol_bl_b)"/><path d="M20,112 C52,106 82,98 110,86 C86,108 54,118 20,112 Z" fill="#273720" opacity="0.28"/><path d="M24,111 C52,102 80,94 105,87" fill="none" stroke="#d8dfc9" stroke-width="0.75" opacity="0.7"/><path d="M16,122 C44,112 76,112 104,122 C76,134 44,134 16,122 Z" fill="url(#ol_bl_c)"/><path d="M16,122 C46,124 76,124 104,122 C76,134 44,134 16,122 Z" fill="#324429" opacity="0.26"/><path d="M20,122 C48,120 76,120 99,122" fill="none" stroke="#e2e8d5" stroke-width="0.7" opacity="0.7"/>'
+        },
+        {
+            id: 'olive_branch_corner_br',
+            name: 'Rameau d’Olivier Aquarelle (Coin Bas-Droit)',
+            category: 'ornements',
+            tags: ['olivier', 'branche', 'rameau', 'feuille', 'botanique', 'aquarelle', 'coin', 'aurora', 'vert'],
+            defaultW: 48,
+            defaultH: 45,
+            defaultColor: '#646d50',
+            viewBox: '0 0 150 140',
+            svg: '<defs><linearGradient id="ol_br_a" x1="100%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#384c2e"/><stop offset="50%" stop-color="#697957"/><stop offset="100%" stop-color="#b5bfa0"/></linearGradient><linearGradient id="ol_br_b" x1="100%" y1="100%" x2="10%" y2="10%"><stop offset="0%" stop-color="#2c3e24"/><stop offset="55%" stop-color="#586a48"/><stop offset="100%" stop-color="#9eab89"/></linearGradient><linearGradient id="ol_br_c" x1="90%" y1="100%" x2="0%" y2="20%"><stop offset="0%" stop-color="#485c3c"/><stop offset="50%" stop-color="#7f8e6d"/><stop offset="100%" stop-color="#c5cdb3"/></linearGradient></defs><path d="M152,142 C132,118 112,92 88,58 M146,140 C118,126 88,112 52,100 M122,102 C126,74 134,46 142,22" fill="none" stroke="#3b4c2f" stroke-width="2" stroke-linecap="round"/><path d="M132,58 C126,34 132,12 148,2 C154,24 148,46 132,58 Z" fill="url(#ol_br_c)"/><path d="M132,58 C138,36 144,18 148,2 C154,24 148,46 132,58 Z" fill="#2e4026" opacity="0.25"/><path d="M134,54 C138,34 143,18 147,6" fill="none" stroke="#e2e8d5" stroke-width="0.7" opacity="0.7"/><path d="M114,76 C96,52 92,26 106,6 C122,26 126,52 114,76 Z" fill="url(#ol_br_a)"/><path d="M114,76 C112,50 110,26 106,6 C122,26 126,52 114,76 Z" fill="#2a3c22" opacity="0.28"/><path d="M113,72 C110,48 108,28 106,11" fill="none" stroke="#e1e7d4" stroke-width="0.75" opacity="0.72"/><path d="M102,88 C76,72 60,48 62,24 C86,38 102,62 102,88 Z" fill="url(#ol_br_b)"/><path d="M102,88 C86,68 74,46 62,24 C86,38 102,62 102,88 Z" fill="#25351e" opacity="0.28"/><path d="M99,84 C85,65 73,45 65,28" fill="none" stroke="#d8dfc9" stroke-width="0.75" opacity="0.7"/><path d="M96,102 C66,94 42,78 30,56 C60,62 84,78 96,102 Z" fill="url(#ol_br_c)"/><path d="M96,102 C72,88 50,72 30,56 C60,62 84,78 96,102 Z" fill="#314428" opacity="0.26"/><path d="M92,99 C70,86 50,72 35,59" fill="none" stroke="#e2e8d5" stroke-width="0.8" opacity="0.75"/><path d="M74,88 L64,86 M58,76 L48,74 M70,84 L74,74 M54,72 L58,63" fill="none" stroke="#dce3ce" stroke-width="0.5" opacity="0.45"/><path d="M84,112 C54,108 28,98 10,82 C38,80 64,90 84,112 Z" fill="url(#ol_br_a)"/><path d="M84,112 C56,102 32,92 10,82 C38,80 64,90 84,112 Z" fill="#2a3c22" opacity="0.28"/><path d="M80,110 C55,100 33,91 15,83" fill="none" stroke="#dde4cf" stroke-width="0.75" opacity="0.7"/><path d="M74,122 C46,124 22,118 4,106 C30,102 54,108 74,122 Z" fill="url(#ol_br_b)"/><path d="M74,122 C48,118 24,112 4,106 C30,102 54,108 74,122 Z" fill="#24341d" opacity="0.28"/><path d="M70,120 C46,116 24,112 9,107" fill="none" stroke="#d5dcc6" stroke-width="0.7" opacity="0.68"/><path d="M104,128 C78,136 52,136 28,128 C54,118 80,118 104,128 Z" fill="url(#ol_br_c)"/><path d="M104,128 C78,130 54,130 28,128 C54,118 80,118 104,128 Z" fill="#324428" opacity="0.24"/><path d="M99,128 C75,128 53,128 33,128" fill="none" stroke="#e2e8d5" stroke-width="0.7" opacity="0.7"/><path d="M126,108 C122,82 128,58 144,40 C150,64 144,90 126,108 Z" fill="url(#ol_br_a)"/><path d="M126,108 C132,84 138,60 144,40 C150,64 144,90 126,108 Z" fill="#283921" opacity="0.28"/><path d="M128,103 C133,82 138,61 143,45" fill="none" stroke="#dfe5d2" stroke-width="0.75" opacity="0.7"/>'
+        },
+        {
+            id: 'olive_branch_gold_line',
+            name: 'Rameau d’Olivier Trait Fin (Coin Haut-Droit)',
+            category: 'ornements',
+            tags: ['olivier', 'branche', 'rameau', 'feuille', 'botanique', 'or', 'fin', 'line art', 'aurora'],
+            defaultW: 36,
+            defaultH: 29,
+            defaultColor: '#c8a96a',
+            viewBox: '0 0 120 96',
+            svg: '<path d="M120,26 C96,26 70,32 42,46 M92,28 C82,46 70,64 56,82" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M96,26 C88,12 72,4 54,4 C64,18 80,26 96,26 Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.1"/><path d="M94,25 C82,16 68,10 57,6" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.75"/><path d="M74,33 C62,18 44,12 24,14 C38,28 56,34 74,33 Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.1"/><path d="M71,32 C56,23 42,18 28,16" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.75"/><path d="M52,42 C36,36 18,38 4,48 C22,54 38,52 52,42 Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.1"/><path d="M49,43 C34,42 20,44 8,48" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.75"/><path d="M72,38 C56,46 42,58 34,74 C52,68 66,56 72,38 Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.1"/><path d="M70,41 C58,52 46,62 37,71" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.75"/><path d="M84,42 C82,58 74,74 62,88 C62,70 70,54 84,42 Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.1"/><path d="M82,45 C76,60 70,72 64,84" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.75"/><path d="M104,26 C100,14 90,6 76,2 C86,14 96,22 104,26 Z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1"/>'
         },
 
         // ====================================================================
@@ -526,12 +572,20 @@ const InDesignIllustrationsPack = {
             transform = `transform="scale(${flipH}, ${flipV}) rotate(${rotate})" transform-origin="center"`;
         }
 
+        let svgContent = item.svg;
+        if (svgContent.includes('id="')) {
+            const uid = `u${++_svgUidCounter}`;
+            svgContent = svgContent
+                .replace(/id="([^"]+)"/g, `id="$1_${uid}"`)
+                .replace(/url\(#([^)]+)\)/g, `url(#$1_${uid})`);
+        }
+
         return `
             <svg xmlns="http://www.w3.org/2000/svg" 
                  viewBox="${item.viewBox}" 
                  style="color: ${color}; fill: currentColor; opacity: ${opacity}; width: 100%; height: 100%; display: block;" 
                  ${transform}>
-                ${item.svg}
+                ${svgContent}
             </svg>
         `.trim();
     }
