@@ -1520,18 +1520,11 @@ Object.assign(InMenuStudioApp.prototype, {
 
         const categories = pack.categories || [];
         const activeCat = this.activeIllustrationCategory || 'all';
-        const query = (this.illustrationsSearchQuery || '').toLowerCase().trim();
+        const rawQuery = (this.illustrationsSearchQuery || '').trim();
 
-        let filtered = pack.items;
-        if (activeCat !== 'all') {
-            filtered = filtered.filter(i => i.category === activeCat);
-        }
-        if (query) {
-            filtered = filtered.filter(i =>
-                i.name.toLowerCase().includes(query) ||
-                (i.tags && i.tags.some(t => t.toLowerCase().includes(query)))
-            );
-        }
+        const filtered = typeof pack.filter === 'function'
+            ? pack.filter(activeCat, rawQuery)
+            : pack.items.filter(i => activeCat === 'all' || i.category === activeCat);
 
         const html = `
             <div class="space-y-3">
@@ -1539,10 +1532,10 @@ Object.assign(InMenuStudioApp.prototype, {
                     <input type="text"
                            value="${escapeHTML(this.illustrationsSearchQuery || '')}"
                            data-input="search-illustrations"
-                           placeholder="Rechercher (filet, losange, sceau, chef, café, vegan...)"
+                           placeholder="Rechercher (olivier, filet, sceau, chef, café, vegan...)"
                            class="w-full bg-idInput border border-idBorder rounded-lg px-3 py-2 pl-8 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400">
                     <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-gray-400 text-xs"></i>
-                    ${query ? `
+                    ${rawQuery ? `
                         <button type="button" data-action="clear-illustrations-search" class="absolute right-2.5 top-2 text-gray-400 hover:text-white">
                             <i class="fa-solid fa-xmark text-xs"></i>
                         </button>

@@ -676,3 +676,51 @@ test('TemplateExtractorEngine : Nettoyage gabarit vierge, thème complet 5 planc
     assert.strictEqual(eng.faces.length, 10);
     assert.strictEqual(eng.faces[0].bgColor, pal.background);
 });
+
+test('Pack Illustrations : branches d’olivier, catégorie botanique et recherche sans accents', () => {
+    const pack = ctx.__exp.InDesignIllustrationsPack;
+    assert.ok(pack, 'InDesignIllustrationsPack doit être chargé');
+
+    const catIds = new Set(pack.categories.map(c => c.id));
+    assert.ok(catIds.has('botanique'), 'La catégorie botanique doit exister');
+
+    const seenIds = new Set();
+    for (const item of pack.items) {
+        assert.ok(item.id && !seenIds.has(item.id), `ID unique requis pour ${item.id}`);
+        seenIds.add(item.id);
+        assert.ok(catIds.has(item.category), `Catégorie valide requise pour ${item.id}`);
+        assert.ok(item.viewBox && item.svg, `viewBox et svg requis pour ${item.id}`);
+    }
+
+    const expectedOliveIds = [
+        'olive_branch_premium',
+        'olive_branch_recolorable',
+        'olive_divider_symmetric',
+        'olive_wreath_crest',
+        'olive_branch_corner_tl',
+        'olive_branch_corner_bl',
+        'olive_branch_corner_br',
+        'olive_branch_gold_line'
+    ];
+    for (const id of expectedOliveIds) {
+        const item = pack.getById(id);
+        assert.ok(item, `Illustration "${id}" doit exister`);
+        assert.strictEqual(item.category, 'botanique', `"${id}" doit appartenir à la catégorie botanique`);
+    }
+
+    // Recherche tolérante aux accents
+    const medResults = pack.filter('all', 'méditerranéen');
+    assert.ok(medResults.some(i => i.id === 'olive_branch_premium'), 'La recherche avec accents doit trouver olive_branch_premium');
+    const botResults = pack.filter('botanique', 'olivier');
+    assert.strictEqual(botResults.length, expectedOliveIds.length, 'Toutes les variantes d’olivier doivent remonter');
+
+    // Déduplication des IDs de dégradés + support currentColor
+    const premiumItem = pack.getById('olive_branch_premium');
+    const svg1 = pack.buildSVGString(premiumItem);
+    const svg2 = pack.buildSVGString(premiumItem);
+    assert.notStrictEqual(svg1, svg2, 'Les IDs de dégradés doivent être uniques entre deux instances');
+
+    const recolorItem = pack.getById('olive_branch_recolorable');
+    const svgGold = pack.buildSVGString(recolorItem, { color: '#d4af37' });
+    assert.ok(svgGold.includes('color: #d4af37') && svgGold.includes('currentColor'), 'La variante recolorable doit utiliser currentColor');
+});

@@ -15,6 +15,7 @@ const InDesignIllustrationsPack = {
     categories: [
         { id: 'all', name: 'Toutes les illustrations', icon: 'fa-wand-magic-sparkles' },
         { id: 'ornements', name: 'Filets & Ornements InDesign', icon: 'fa-feather-pointed' },
+        { id: 'botanique', name: 'Botanique & Oliviers', icon: 'fa-leaf' },
         { id: 'sceaux_badges', name: 'Sceaux, Badges & Timbres', icon: 'fa-certificate' },
         { id: 'gastronomie', name: 'Gastronomie & Arts de la Table', icon: 'fa-utensils' },
         { id: 'cafe_bar', name: 'Barista, Cocktails & Vins', icon: 'fa-martini-glass-citrus' },
@@ -126,10 +127,57 @@ const InDesignIllustrationsPack = {
             viewBox: '0 0 120 28',
             svg: '<path d="M15,6 L105,6 L100,22 L10,22 Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10,22 L0,28 L5,14 L15,6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M105,6 L115,14 L120,28 L100,22" fill="none" stroke="currentColor" stroke-width="1.2"/><polygon points="10,22 15,22 15,16" fill="currentColor" opacity="0.5"/><polygon points="105,22 100,22 100,16" fill="currentColor" opacity="0.5"/>'
         },
+        // ====================================================================
+        // 1B. BOTANIQUE & RAMEAUX D’OLIVIER (Aquarelle, Premium & Line Art)
+        // ====================================================================
+        {
+            id: 'olive_branch_premium',
+            name: 'Branche d’Olivier Premium — Feuillage & Olives',
+            category: 'botanique',
+            tags: ['olivier', 'branche', 'rameau', 'premium', 'luxe', 'botanique', 'olive', 'feuille', 'mediterraneen', 'gastronomie', 'aquarelle'],
+            defaultW: 82,
+            defaultH: 36,
+            defaultColor: '#596b45',
+            viewBox: '0 -5 244 108',
+            svg: '<defs><linearGradient id="olive_premium_leaf" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#aab98a"/><stop offset="42%" stop-color="#71865a"/><stop offset="100%" stop-color="#354a31"/></linearGradient><linearGradient id="olive_premium_leaf_light" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#40583a"/><stop offset="55%" stop-color="#84976a"/><stop offset="100%" stop-color="#c4cda9"/></linearGradient><radialGradient id="olive_premium_fruit" cx="32%" cy="25%" r="75%"><stop offset="0%" stop-color="#a9a66b"/><stop offset="45%" stop-color="#697447"/><stop offset="100%" stop-color="#35452d"/></radialGradient></defs><path d="M12 88 C62 67 112 45 226 10" fill="none" stroke="#665b3e" stroke-width="2.4" stroke-linecap="round"/><path d="M26 82 C54 62 73 42 86 18 M57 69 C79 75 99 79 119 78 M84 58 C105 39 119 23 126 5 M111 49 C134 57 153 59 174 55 M143 39 C162 25 178 14 194 5 M170 31 C187 38 205 39 222 34" fill="none" stroke="#766b49" stroke-width="1.5" stroke-linecap="round"/><path d="M88 74 L91 71 M154 57 L157 59 M203 38 C204 40 205 42 206 44" fill="none" stroke="#665b3e" stroke-width="1.2" stroke-linecap="round"/><path d="M26 82 C8 69 3 51 8 34 C26 43 35 60 26 82Z" fill="url(#olive_premium_leaf_light)"/><path d="M26 82 C18 63 12 47 8 34" fill="none" stroke="#d7dec4" stroke-width="0.9" opacity=".8"/><path d="M43 73 C28 53 30 34 44 19 C57 38 57 58 43 73Z" fill="url(#olive_premium_leaf)"/><path d="M43 73 C43 54 44 36 44 19" fill="none" stroke="#d7dec4" stroke-width=".9" opacity=".8"/><path d="M67 63 C52 43 55 25 70 12 C83 31 81 50 67 63Z" fill="url(#olive_premium_leaf_light)"/><path d="M67 63 L70 12" fill="none" stroke="#e0e5d2" stroke-width=".9" opacity=".75"/><path d="M82 57 C93 35 111 27 130 31 C119 51 101 61 82 57Z" fill="url(#olive_premium_leaf)"/><path d="M82 57 C100 47 115 38 130 31" fill="none" stroke="#d7dec4" stroke-width=".9" opacity=".8"/><path d="M105 50 C91 31 96 13 112 3 C125 22 122 40 105 50Z" fill="url(#olive_premium_leaf_light)"/><path d="M105 50 L112 3" fill="none" stroke="#e0e5d2" stroke-width=".9" opacity=".75"/><path d="M127 44 C143 26 162 23 179 31 C163 47 144 52 127 44Z" fill="url(#olive_premium_leaf)"/><path d="M127 44 C146 39 163 34 179 31" fill="none" stroke="#d7dec4" stroke-width=".9" opacity=".8"/><path d="M151 37 C143 18 151 5 169 0 C178 19 170 32 151 37Z" fill="url(#olive_premium_leaf_light)"/><path d="M151 37 L169 0" fill="none" stroke="#e0e5d2" stroke-width=".9" opacity=".75"/><path d="M174 29 C190 15 209 15 224 25 C207 40 188 41 174 29Z" fill="url(#olive_premium_leaf)"/><path d="M174 29 C193 27 210 25 224 25" fill="none" stroke="#d7dec4" stroke-width=".9" opacity=".8"/><path d="M190 21 C185 8 191 0 204 0 C211 13 205 21 190 21Z" fill="url(#olive_premium_leaf_light)"/><path d="M190 21 L204 0" fill="none" stroke="#e0e5d2" stroke-width=".8" opacity=".75"/><ellipse cx="91" cy="76" rx="5.8" ry="8" transform="rotate(-28 91 76)" fill="url(#olive_premium_fruit)"/><ellipse cx="91" cy="73" rx="1.5" ry="2.2" transform="rotate(-28 91 73)" fill="#d6d1a0" opacity=".55"/><ellipse cx="157" cy="59" rx="5.6" ry="7.8" transform="rotate(24 157 59)" fill="url(#olive_premium_fruit)"/><ellipse cx="156" cy="56" rx="1.4" ry="2" transform="rotate(24 156 56)" fill="#d6d1a0" opacity=".55"/><ellipse cx="206" cy="46" rx="5.5" ry="7.5" transform="rotate(18 206 46)" fill="url(#olive_premium_fruit)"/><ellipse cx="205" cy="43" rx="1.3" ry="1.9" transform="rotate(18 205 43)" fill="#d6d1a0" opacity=".55"/>'
+        },
+        {
+            id: 'olive_branch_recolorable',
+            name: 'Branche d’Olivier & Olives (Recolorable)',
+            category: 'botanique',
+            tags: ['olivier', 'branche', 'rameau', 'olive', 'feuille', 'botanique', 'or', 'monochrome', 'recolorable', 'mediterraneen'],
+            defaultW: 78,
+            defaultH: 32,
+            defaultColor: '#596b45',
+            viewBox: '0 0 220 90',
+            svg: '<path d="M10 74 C60 60 120 40 206 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M74 54 C80 62 84 68 87 72 M136 35 C142 43 145 48 148 53 M178 24 C184 31 187 36 190 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M34 66 C20 48 22 30 34 18 C46 32 46 50 34 66 Z" fill="currentColor" fill-opacity="0.78" stroke="currentColor" stroke-width="1"/><path d="M34 64 L34 22" fill="none" stroke="#ffffff" stroke-width="0.7" opacity="0.45"/><path d="M58 59 C46 40 50 22 64 12 C74 28 72 46 58 59 Z" fill="currentColor" fill-opacity="0.9" stroke="currentColor" stroke-width="1"/><path d="M58 57 L64 16" fill="none" stroke="#ffffff" stroke-width="0.7" opacity="0.45"/><path d="M62 58 C78 52 96 54 110 64 C94 72 76 70 62 58 Z" fill="currentColor" fill-opacity="0.68" stroke="currentColor" stroke-width="1"/><path d="M98 46 C88 28 94 12 110 6 C118 22 114 38 98 46 Z" fill="currentColor" fill-opacity="0.82" stroke="currentColor" stroke-width="1"/><path d="M98 44 L109 10" fill="none" stroke="#ffffff" stroke-width="0.7" opacity="0.45"/><path d="M114 42 C130 34 148 34 162 42 C146 52 128 52 114 42 Z" fill="currentColor" fill-opacity="0.72" stroke="currentColor" stroke-width="1"/><path d="M144 33 C136 17 144 5 160 3 C166 17 158 29 144 33 Z" fill="currentColor" fill-opacity="0.88" stroke="currentColor" stroke-width="1"/><path d="M144 31 L158 6" fill="none" stroke="#ffffff" stroke-width="0.7" opacity="0.45"/><path d="M164 27 C178 19 194 20 208 28 C194 37 178 37 164 27 Z" fill="currentColor" fill-opacity="0.74" stroke="currentColor" stroke-width="1"/><path d="M182 22 C178 10 186 3 200 4 C202 15 194 22 182 22 Z" fill="currentColor" fill-opacity="0.92" stroke="currentColor" stroke-width="1"/><ellipse cx="89" cy="75" rx="5.2" ry="7.4" transform="rotate(-24 89 75)" fill="currentColor"/><ellipse cx="88" cy="72.5" rx="1.4" ry="2.2" transform="rotate(-24 88 72.5)" fill="#ffffff" opacity="0.38"/><ellipse cx="150" cy="56" rx="5" ry="7.2" transform="rotate(20 150 56)" fill="currentColor"/><ellipse cx="149" cy="53.5" rx="1.3" ry="2" transform="rotate(20 149 53.5)" fill="#ffffff" opacity="0.38"/><ellipse cx="192" cy="43" rx="4.6" ry="6.5" transform="rotate(16 192 43)" fill="currentColor"/><ellipse cx="191" cy="40.8" rx="1.2" ry="1.8" transform="rotate(16 191 40.8)" fill="#ffffff" opacity="0.38"/>'
+        },
+        {
+            id: 'olive_divider_symmetric',
+            name: 'Séparateur Double Rameau d’Olivier',
+            category: 'botanique',
+            tags: ['olivier', 'separateur', 'filet', 'rameau', 'branche', 'botanique', 'titre', 'symetrique', 'or', 'menu'],
+            defaultW: 90,
+            defaultH: 14,
+            defaultColor: '#c8a96a',
+            viewBox: '0 0 240 36',
+            svg: '<path d="M106 18 C82 18 46 21 12 17 M134 18 C158 18 194 21 228 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="120" cy="18" rx="4.2" ry="6" fill="currentColor"/><ellipse cx="111.5" cy="19.5" rx="3.2" ry="4.6" transform="rotate(-26 111.5 19.5)" fill="currentColor" opacity="0.85"/><ellipse cx="128.5" cy="19.5" rx="3.2" ry="4.6" transform="rotate(26 128.5 19.5)" fill="currentColor" opacity="0.85"/><path d="M96 18 C86 8 72 5 60 9 C70 17 84 20 96 18 Z" fill="currentColor" opacity="0.85"/><path d="M88 19 C78 28 64 31 52 27 C62 20 76 17 88 19 Z" fill="currentColor" opacity="0.65"/><path d="M64 19 C54 10 42 7 30 11 C40 18 52 21 64 19 Z" fill="currentColor" opacity="0.85"/><path d="M56 19 C46 27 34 30 22 26 C32 20 44 17 56 19 Z" fill="currentColor" opacity="0.65"/><path d="M34 18 C24 12 14 11 6 16 C14 21 24 22 34 18 Z" fill="currentColor" opacity="0.9"/><path d="M144 18 C154 8 168 5 180 9 C170 17 156 20 144 18 Z" fill="currentColor" opacity="0.85"/><path d="M152 19 C162 28 176 31 188 27 C178 20 164 17 152 19 Z" fill="currentColor" opacity="0.65"/><path d="M176 19 C186 10 198 7 210 11 C200 18 188 21 176 19 Z" fill="currentColor" opacity="0.85"/><path d="M184 19 C194 27 206 30 218 26 C208 20 196 17 184 19 Z" fill="currentColor" opacity="0.65"/><path d="M206 18 C216 12 226 11 234 16 C226 21 216 22 206 18 Z" fill="currentColor" opacity="0.9"/>'
+        },
+        {
+            id: 'olive_wreath_crest',
+            name: 'Couronne de Rameaux d’Olivier',
+            category: 'botanique',
+            tags: ['olivier', 'couronne', 'laurier', 'blason', 'botanique', 'rameau', 'prestige', 'logo', 'or'],
+            defaultW: 44,
+            defaultH: 40,
+            defaultColor: '#c8a96a',
+            viewBox: '0 0 120 110',
+            svg: '<path d="M60 95 C30 92 14 70 16 44 C18 26 30 14 48 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M60 95 C90 92 106 70 104 44 C102 26 90 14 72 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M46 102 L60 95 L74 102" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="60" cy="95" r="2.8" fill="currentColor"/><path d="M44 92 C32 96 22 92 16 84 C26 82 36 85 44 92 Z" fill="currentColor" opacity="0.85"/><path d="M27 79 C14 78 6 70 6 60 C16 64 24 70 27 79 Z" fill="currentColor" opacity="0.85"/><path d="M29 74 C32 64 38 58 46 56 C42 66 36 72 29 74 Z" fill="currentColor" opacity="0.65"/><path d="M17 58 C6 52 4 42 8 32 C16 39 20 48 17 58 Z" fill="currentColor" opacity="0.88"/><path d="M20 52 C26 44 33 40 42 40 C35 48 28 52 20 52 Z" fill="currentColor" opacity="0.65"/><path d="M22 36 C16 26 18 16 26 10 C30 20 28 29 22 36 Z" fill="currentColor" opacity="0.88"/><path d="M28 30 C35 24 43 22 50 24 C44 30 36 32 28 30 Z" fill="currentColor" opacity="0.65"/><path d="M36 16 C36 8 44 4 54 6 C49 14 43 17 36 16 Z" fill="currentColor" opacity="0.9"/><ellipse cx="32" cy="83" rx="2.8" ry="4" transform="rotate(-35 32 83)" fill="currentColor"/><ellipse cx="14" cy="46" rx="2.6" ry="3.8" transform="rotate(15 14 46)" fill="currentColor"/><path d="M76 92 C88 96 98 92 104 84 C94 82 84 85 76 92 Z" fill="currentColor" opacity="0.85"/><path d="M93 79 C106 78 114 70 114 60 C104 64 96 70 93 79 Z" fill="currentColor" opacity="0.85"/><path d="M91 74 C88 64 82 58 74 56 C78 66 84 72 91 74 Z" fill="currentColor" opacity="0.65"/><path d="M103 58 C114 52 116 42 112 32 C104 39 100 48 103 58 Z" fill="currentColor" opacity="0.88"/><path d="M100 52 C94 44 87 40 78 40 C85 48 92 52 100 52 Z" fill="currentColor" opacity="0.65"/><path d="M98 36 C104 26 102 16 94 10 C90 20 92 29 98 36 Z" fill="currentColor" opacity="0.88"/><path d="M92 30 C85 24 77 22 70 24 C76 30 84 32 92 30 Z" fill="currentColor" opacity="0.65"/><path d="M84 16 C84 8 76 4 66 6 C71 14 77 17 84 16 Z" fill="currentColor" opacity="0.9"/><ellipse cx="88" cy="83" rx="2.8" ry="4" transform="rotate(35 88 83)" fill="currentColor"/><ellipse cx="106" cy="46" rx="2.6" ry="3.8" transform="rotate(-15 106 46)" fill="currentColor"/>'
+        },
         {
             id: 'olive_branch_corner_tl',
             name: 'Branche d’Olivier Aquarelle (Coin Haut-Gauche)',
-            category: 'ornements',
+            category: 'botanique',
             tags: ['olivier', 'branche', 'rameau', 'feuille', 'botanique', 'aquarelle', 'coin', 'aurora', 'vert'],
             defaultW: 36,
             defaultH: 39,
@@ -140,7 +188,7 @@ const InDesignIllustrationsPack = {
         {
             id: 'olive_branch_corner_bl',
             name: 'Branche d’Olivier Aquarelle (Coin Bas-Gauche)',
-            category: 'ornements',
+            category: 'botanique',
             tags: ['olivier', 'branche', 'rameau', 'feuille', 'botanique', 'aquarelle', 'coin', 'aurora', 'vert'],
             defaultW: 36,
             defaultH: 39,
@@ -151,7 +199,7 @@ const InDesignIllustrationsPack = {
         {
             id: 'olive_branch_corner_br',
             name: 'Rameau d’Olivier Aquarelle (Coin Bas-Droit)',
-            category: 'ornements',
+            category: 'botanique',
             tags: ['olivier', 'branche', 'rameau', 'feuille', 'botanique', 'aquarelle', 'coin', 'aurora', 'vert'],
             defaultW: 48,
             defaultH: 45,
@@ -162,7 +210,7 @@ const InDesignIllustrationsPack = {
         {
             id: 'olive_branch_gold_line',
             name: 'Rameau d’Olivier Trait Fin (Coin Haut-Droit)',
-            category: 'ornements',
+            category: 'botanique',
             tags: ['olivier', 'branche', 'rameau', 'feuille', 'botanique', 'or', 'fin', 'line art', 'aurora'],
             defaultW: 36,
             defaultH: 29,
@@ -535,18 +583,6 @@ const InDesignIllustrationsPack = {
             viewBox: '0 0 120 36',
             svg: '<path d="M10,4 L110,4 L116,18 L110,32 L10,32 L4,18 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14,8 L106,8 L110,18 L106,28 L14,28 L10,18 Z" fill="currentColor" opacity="0.15"/>'
         }
-
-        {
-            id: 'olive_branch_premium',
-            name: 'Branche d’Olivier Premium — Feuillage & Olives',
-            category: 'ornements',
-            tags: ['olivier', 'branche', 'rameau', 'premium', 'luxe', 'botanique', 'olive', 'feuille', 'mediterraneen', 'gastronomie'],
-            defaultW: 82,
-            defaultH: 34,
-            defaultColor: '#596b45',
-            viewBox: '0 0 240 100',
-            svg: '<defs><linearGradient id="olive_premium_leaf" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#aab98a"/><stop offset="42%" stop-color="#71865a"/><stop offset="100%" stop-color="#354a31"/></linearGradient><linearGradient id="olive_premium_leaf_light" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#40583a"/><stop offset="55%" stop-color="#84976a"/><stop offset="100%" stop-color="#c4cda9"/></linearGradient><radialGradient id="olive_premium_fruit" cx="32%" cy="25%" r="75%"><stop offset="0%" stop-color="#a9a66b"/><stop offset="45%" stop-color="#697447"/><stop offset="100%" stop-color="#35452d"/></radialGradient></defs><path d="M12 88 C62 67 112 45 226 10" fill="none" stroke="#665b3e" stroke-width="2.4" stroke-linecap="round"/><path d="M26 82 C54 62 73 42 86 18 M57 69 C79 75 99 79 119 78 M84 58 C105 39 119 23 126 5 M111 49 C134 57 153 59 174 55 M143 39 C162 25 178 14 194 5 M170 31 C187 38 205 39 222 34" fill="none" stroke="#766b49" stroke-width="1.5" stroke-linecap="round"/><path d="M26 82 C8 69 3 51 8 34 C26 43 35 60 26 82Z" fill="url(#olive_premium_leaf_light)"/><path d="M26 82 C18 63 12 47 8 34" fill="none" stroke="#d7dec4" stroke-width="0.9" opacity=".8"/><path d="M43 73 C28 53 30 34 44 19 C57 38 57 58 43 73Z" fill="url(#olive_premium_leaf)"/><path d="M43 73 C43 54 44 36 44 19" fill="none" stroke="#d7dec4" stroke-width=".9" opacity=".8"/><path d="M67 63 C52 43 55 25 70 12 C83 31 81 50 67 63Z" fill="url(#olive_premium_leaf_light)"/><path d="M67 63 L70 12" fill="none" stroke="#e0e5d2" stroke-width=".9" opacity=".75"/><path d="M82 57 C93 35 111 27 130 31 C119 51 101 61 82 57Z" fill="url(#olive_premium_leaf)"/><path d="M82 57 C100 47 115 38 130 31" fill="none" stroke="#d7dec4" stroke-width=".9" opacity=".8"/><path d="M105 50 C91 31 96 13 112 3 C125 22 122 40 105 50Z" fill="url(#olive_premium_leaf_light)"/><path d="M105 50 L112 3" fill="none" stroke="#e0e5d2" stroke-width=".9" opacity=".75"/><path d="M127 44 C143 26 162 23 179 31 C163 47 144 52 127 44Z" fill="url(#olive_premium_leaf)"/><path d="M127 44 C146 39 163 34 179 31" fill="none" stroke="#d7dec4" stroke-width=".9" opacity=".8"/><path d="M151 37 C143 18 151 5 169 0 C178 19 170 32 151 37Z" fill="url(#olive_premium_leaf_light)"/><path d="M151 37 L169 0" fill="none" stroke="#e0e5d2" stroke-width=".9" opacity=".75"/><path d="M174 29 C190 15 209 15 224 25 C207 40 188 41 174 29Z" fill="url(#olive_premium_leaf)"/><path d="M174 29 C193 27 210 25 224 25" fill="none" stroke="#d7dec4" stroke-width=".9" opacity=".8"/><path d="M190 21 C185 8 191 0 204 0 C211 13 205 21 190 21Z" fill="url(#olive_premium_leaf_light)"/><path d="M190 21 L204 0" fill="none" stroke="#e0e5d2" stroke-width=".8" opacity=".75"/><ellipse cx="91" cy="76" rx="5.8" ry="8" transform="rotate(-28 91 76)" fill="url(#olive_premium_fruit)"/><ellipse cx="91" cy="73" rx="1.5" ry="2.2" transform="rotate(-28 91 73)" fill="#d6d1a0" opacity=".55"/><ellipse cx="157" cy="59" rx="5.6" ry="7.8" transform="rotate(24 157 59)" fill="url(#olive_premium_fruit)"/><ellipse cx="156" cy="56" rx="1.4" ry="2" transform="rotate(24 156 56)" fill="#d6d1a0" opacity=".55"/><ellipse cx="207" cy="48" rx="5.5" ry="7.5" transform="rotate(18 207 48)" fill="url(#olive_premium_fruit)"/><ellipse cx="206" cy="45" rx="1.3" ry="1.9" transform="rotate(18 206 45)" fill="#d6d1a0" opacity=".55"/>'
-        },
     ],
 
     getById(id) {
@@ -556,16 +592,24 @@ const InDesignIllustrationsPack = {
         return this.getById(id);
     },
 
+    _normalizeSearch(text) {
+        return String(text || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .trim();
+    },
+
     filter(categoryId = 'all', searchQuery = '') {
         let results = this.items;
         if (categoryId && categoryId !== 'all') {
             results = results.filter(item => item.category === categoryId);
         }
-        if (searchQuery && searchQuery.trim()) {
-            const q = searchQuery.toLowerCase().trim();
+        const q = this._normalizeSearch(searchQuery);
+        if (q) {
             results = results.filter(item =>
-                item.name.toLowerCase().includes(q) ||
-                (item.tags && item.tags.some(t => t.toLowerCase().includes(q)))
+                this._normalizeSearch(item.name).includes(q) ||
+                (item.tags && item.tags.some(t => this._normalizeSearch(t).includes(q)))
             );
         }
         return results;
