@@ -19,6 +19,9 @@ function sanitizeUrl(url) {
     const raw = String(url ?? '').trim();
     if (!raw) return '';
     if (/^(https?:\/\/|data:image\/|blob:)/i.test(raw)) return raw;
+    if (/^(?:\.\/)?(?:assets|icons)\/[a-zA-Z0-9_\-/]+\.(?:png|jpe?g|webp|gif|svg)$/i.test(raw) && !raw.includes('..')) {
+        return raw;
+    }
     return '';
 }
 

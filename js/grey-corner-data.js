@@ -8,7 +8,8 @@
 const GREY_CORNER_BRAND = {
     title: 'GREY CORNER',
     subtitle: 'café • SINCE 2024 • @GREYCORNERFES',
-    footerNote: 'Tous les prix affichés sont en dirhams (DH) — GREY CORNER CAFÉ (Fès)'
+    footerNote: 'Tous les prix affichés sont en dirhams (DH) — GREY CORNER CAFÉ (Fès)',
+    logoUrl: 'assets/logo-grey-corner-officiel.jpg'
 };
 
 const GREY_CORNER_DEFAULT_DB = [

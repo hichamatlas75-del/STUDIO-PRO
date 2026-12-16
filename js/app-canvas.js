@@ -370,27 +370,42 @@ Object.assign(InMenuStudioApp.prototype, {
             }, { singleLine: true });
         }
         else if (obj.type === 'logo') {
-            const color = obj.color || '#c8a96a';
-            const hPx = this.mmToPx(obj.h);
-            const crestSize = Math.max(12, Math.round(hPx * 0.36));
-            const iconSize = Math.max(7, Math.round(crestSize * 0.44));
-            const titleSize = Math.max(8, Math.round(hPx * 0.22));
-            const subSize = Math.max(5, Math.round(hPx * 0.10));
-            const titleFont = obj.fontFamily || 'Cinzel';
+            const safeLogoUrl = sanitizeUrl(obj.imageUrl);
+            if (safeLogoUrl) {
+                content.className += ' flex items-center justify-center overflow-hidden';
+                if (obj.radius) content.style.borderRadius = `${this.mmToPx(obj.radius)}px`;
+                if (obj.borderWidth && obj.borderColor && obj.borderColor !== 'transparent') {
+                    content.style.border = `${obj.borderWidth}px solid ${obj.borderColor}`;
+                }
+                const img = document.createElement('img');
+                img.src = safeLogoUrl;
+                img.alt = obj.title || 'Logo Officiel Grey Corner';
+                img.draggable = false;
+                img.className = 'w-full h-full object-contain pointer-events-none select-none';
+                content.appendChild(img);
+            } else {
+                const color = obj.color || '#c8a96a';
+                const hPx = this.mmToPx(obj.h);
+                const crestSize = Math.max(12, Math.round(hPx * 0.36));
+                const iconSize = Math.max(7, Math.round(crestSize * 0.44));
+                const titleSize = Math.max(8, Math.round(hPx * 0.22));
+                const subSize = Math.max(5, Math.round(hPx * 0.10));
+                const titleFont = obj.fontFamily || 'Cinzel';
 
-            content.style.color = color;
-            content.className += ' flex flex-col items-center justify-center text-center px-1';
-            content.innerHTML = `
-                <div class="rounded-full flex items-center justify-center shrink-0" style="width:${crestSize}px; height:${crestSize}px; border:${Math.max(1, hPx * 0.018)}px solid ${escapeHTML(color)}; margin-bottom:${Math.max(2, hPx * 0.05)}px;">
-                    <i class="fa-solid fa-utensils" style="font-size:${iconSize}px;"></i>
-                </div>
-                <div data-logo-field="title" title="Double-cliquez pour modifier le nom" class="font-bold tracking-widest leading-none truncate max-w-full" style="font-family:'${escapeHTML(titleFont)}', serif; font-size:${titleSize}px;">${escapeHTML(obj.title ?? 'GREY CORNER')}</div>
-                <div data-logo-field="subtitle" title="Double-cliquez pour modifier le sous-titre" class="font-montserrat tracking-[0.22em] opacity-85 truncate max-w-full" style="font-size:${subSize}px; margin-top:${Math.max(2, hPx * 0.04)}px;">${escapeHTML(obj.subtitle ?? 'CAFÉ • SINCE 2024')}</div>
-            `;
-            const titleEl = content.querySelector('[data-logo-field="title"]');
-            const subEl = content.querySelector('[data-logo-field="subtitle"]');
-            if (titleEl) this.attachInlineTextEditing(titleEl, obj, (val) => { obj.title = val; }, { singleLine: true });
-            if (subEl) this.attachInlineTextEditing(subEl, obj, (val) => { obj.subtitle = val; }, { singleLine: true });
+                content.style.color = color;
+                content.className += ' flex flex-col items-center justify-center text-center px-1';
+                content.innerHTML = `
+                    <div class="rounded-full flex items-center justify-center shrink-0" style="width:${crestSize}px; height:${crestSize}px; border:${Math.max(1, hPx * 0.018)}px solid ${escapeHTML(color)}; margin-bottom:${Math.max(2, hPx * 0.05)}px;">
+                        <i class="fa-solid fa-utensils" style="font-size:${iconSize}px;"></i>
+                    </div>
+                    <div data-logo-field="title" title="Double-cliquez pour modifier le nom" class="font-bold tracking-widest leading-none truncate max-w-full" style="font-family:'${escapeHTML(titleFont)}', serif; font-size:${titleSize}px;">${escapeHTML(obj.title ?? 'GREY CORNER')}</div>
+                    <div data-logo-field="subtitle" title="Double-cliquez pour modifier le sous-titre" class="font-montserrat tracking-[0.22em] opacity-85 truncate max-w-full" style="font-size:${subSize}px; margin-top:${Math.max(2, hPx * 0.04)}px;">${escapeHTML(obj.subtitle ?? 'CAFÉ • SINCE 2024')}</div>
+                `;
+                const titleEl = content.querySelector('[data-logo-field="title"]');
+                const subEl = content.querySelector('[data-logo-field="subtitle"]');
+                if (titleEl) this.attachInlineTextEditing(titleEl, obj, (val) => { obj.title = val; }, { singleLine: true });
+                if (subEl) this.attachInlineTextEditing(subEl, obj, (val) => { obj.subtitle = val; }, { singleLine: true });
+            }
         }
         else if (obj.type === 'dish_item') {
             const dish = this.engine.getDishById(obj.dishId) || {
@@ -652,7 +667,8 @@ Object.assign(InMenuStudioApp.prototype, {
                 wrapper.appendChild(rotHandle);
             }
 
-            const isTextEditableType = ['text', 'title_heading', 'category_header', 'dish_item', 'category_list', 'vertical_banner', 'badge_new', 'logo', 'page_number', 'qrcode', 'icon_badge'].includes(obj.type);
+            const isTextEditableType = ['text', 'title_heading', 'category_header', 'dish_item', 'category_list', 'vertical_banner', 'badge_new', 'logo', 'page_number', 'qrcode', 'icon_badge'].includes(obj.type)
+                && !(obj.type === 'logo' && sanitizeUrl(obj.imageUrl));
             const badge = document.createElement('div');
             badge.id = `coord_pill_${obj.id}`;
             badge.className = `absolute -top-5 left-0 ${obj.locked ? 'bg-amber-600' : (obj.groupId ? 'bg-purple-600' : 'bg-blue-600')} text-white font-mono text-[9px] px-1.5 py-0.5 rounded shadow whitespace-nowrap z-50 flex items-center space-x-1.5`;
@@ -1345,10 +1361,18 @@ Object.assign(InMenuStudioApp.prototype, {
                 radius: 5, borderColor: '#c8a96a', borderWidth: 1.5
             };
         } else if (normalizedType === 'logo') {
+            const officialLogo = (typeof GREY_CORNER_BRAND !== 'undefined' && GREY_CORNER_BRAND.logoUrl)
+                ? GREY_CORNER_BRAND.logoUrl
+                : 'assets/logo-grey-corner-officiel.jpg';
+            const specs = this.engine.specs || { widthMm: 340, heightMm: 300 };
+            const logoW = 62;
+            const logoH = 63;
+            const defaultX = specs.hasFold ? 224 : Math.max(10, Math.round((specs.widthMm - logoW) / 2));
             newObj = {
-                id, type: 'logo', name: 'Logo Restaurant',
-                x: 205, y: 25, w: 100, h: 50,
+                id, type: 'logo', name: 'Logo Officiel Grey Corner',
+                x: defaultX, y: 24, w: logoW, h: logoH,
                 title: 'GREY CORNER', subtitle: 'CAFÉ • SINCE 2024 • @GREYCORNERFES',
+                imageUrl: officialLogo,
                 color: '#c8a96a'
             };
         } else if (normalizedType === 'text') {
@@ -1532,7 +1556,7 @@ Object.assign(InMenuStudioApp.prototype, {
                     <input type="text"
                            value="${escapeHTML(this.illustrationsSearchQuery || '')}"
                            data-input="search-illustrations"
-                           placeholder="Rechercher (olivier, filet, sceau, chef, café, vegan...)"
+                           placeholder="Rechercher (baroque, logo, olivier, filet, sceau, chef...)"
                            class="w-full bg-idInput border border-idBorder rounded-lg px-3 py-2 pl-8 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400">
                     <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-gray-400 text-xs"></i>
                     ${rawQuery ? `

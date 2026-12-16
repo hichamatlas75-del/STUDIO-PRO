@@ -1,9 +1,9 @@
 /* ==========================================================================
    InMenu Studio Pro — Service Worker PWA (100% Hors-Ligne & Cache-First)
-   Version: 4.3.3
+   Version: 4.3.4
    ========================================================================== */
 
-const CACHE_NAME = 'inmenu-studio-pro-v4.3.3';
+const CACHE_NAME = 'inmenu-studio-pro-v4.3.4';
 
 const ASSETS_TO_CACHE = [
     './',
@@ -35,6 +35,7 @@ const ASSETS_TO_CACHE = [
     'vendor/jspdf.umd.min.js',
     'vendor/mammoth.browser.min.js',
     'js/utils.js',
+    'js/brand-assets.js',
     'js/grey-corner-data.js',
     'js/word-importer.js',
     'js/illustrations-pack.js',
@@ -54,7 +55,9 @@ const ASSETS_TO_CACHE = [
     'icons/icon-192.png',
     'icons/icon-512.png',
     'icons/icon-maskable.png',
-    'icons/apple-touch-icon.png'
+    'icons/apple-touch-icon.png',
+    'assets/ornement-baroque-or.png',
+    'assets/logo-grey-corner-officiel.jpg'
 ];
 
 self.addEventListener('install', event => {

@@ -472,6 +472,28 @@ class InMenuStudioApp {
                 this.updateObjProp('color', el.dataset.color, false);
                 this.renderInspector();
                 break;
+            case 'use-official-logo':
+                if (this.selectedObject && this.selectedObject.type === 'logo') {
+                    const officialLogo = (typeof GREY_CORNER_BRAND !== 'undefined' && GREY_CORNER_BRAND.logoUrl)
+                        ? GREY_CORNER_BRAND.logoUrl
+                        : 'assets/logo-grey-corner-officiel.jpg';
+                    this.selectedObject.imageUrl = officialLogo;
+                    this.selectedObject.name = 'Logo Officiel Grey Corner';
+                    this.commitState(false);
+                    this.renderInspector();
+                    if (typeof this.renderMobileInspector === 'function') this.renderMobileInspector();
+                    this.showToast('Logo officiel Grey Corner Café appliqué !');
+                }
+                break;
+            case 'use-text-logo':
+                if (this.selectedObject && this.selectedObject.type === 'logo') {
+                    this.selectedObject.imageUrl = '';
+                    this.commitState(false);
+                    this.renderInspector();
+                    if (typeof this.renderMobileInspector === 'function') this.renderMobileInspector();
+                    this.showToast('Logo basculé en mode typographique');
+                }
+                break;
             case 'toggle-obj-flip':
                 if (this.selectedObject) {
                     const prop = el.dataset.flip;

@@ -724,3 +724,55 @@ test('Pack Illustrations : branches d’olivier, catégorie botanique et recherc
     const svgGold = pack.buildSVGString(recolorItem, { color: '#d4af37' });
     assert.ok(svgGold.includes('color: #d4af37') && svgGold.includes('currentColor'), 'La variante recolorable doit utiliser currentColor');
 });
+
+test('Illustration Baroque Or & Logo Officiel Grey Corner : assets, pack, sanitizeUrl et couverture', () => {
+    const pack = ctx.__exp.InDesignIllustrationsPack;
+    assert.ok(pack, 'InDesignIllustrationsPack doit être chargé');
+
+    // 1. Fichiers physiques présents dans assets/
+    const ornementFile = path.join(__dirname, '..', 'assets', 'ornement-baroque-or.png');
+    const logoFile = path.join(__dirname, '..', 'assets', 'logo-grey-corner-officiel.jpg');
+    assert.ok(fs.existsSync(ornementFile), 'assets/ornement-baroque-or.png doit exister');
+    assert.ok(fs.existsSync(logoFile), 'assets/logo-grey-corner-officiel.jpg doit exister');
+
+    // 2. Présence dans le Pack Illustrations + recherche sans accents
+    const ornement = pack.getById('ornement_baroque_fleur_de_lys_or');
+    assert.ok(ornement, 'ornement_baroque_fleur_de_lys_or doit exister dans le pack');
+    assert.strictEqual(ornement.category, 'ornements');
+    assert.strictEqual(ornement.imageSrc, 'assets/ornement-baroque-or.png');
+    assert.strictEqual(ornement.preserveOriginalColors, true);
+    assert.ok(pack.filter('ornements', 'fleur de lys').some(i => i.id === 'ornement_baroque_fleur_de_lys_or'));
+    assert.ok(pack.filter('all', 'doré').some(i => i.id === 'ornement_baroque_fleur_de_lys_or'));
+
+    const officialLogo = pack.getById('logo_grey_corner_officiel');
+    assert.ok(officialLogo, 'logo_grey_corner_officiel doit exister dans le pack');
+    assert.strictEqual(officialLogo.category, 'sceaux_badges');
+    assert.strictEqual(officialLogo.imageSrc, 'assets/logo-grey-corner-officiel.jpg');
+    assert.ok(pack.filter('all', 'grey corner').some(i => i.id === 'logo_grey_corner_officiel'));
+
+    // 3. sanitizeUrl autorise les assets locaux sûrs et rejette XSS / path traversal
+    assert.strictEqual(ctx.sanitizeUrl('assets/logo-grey-corner-officiel.jpg'), 'assets/logo-grey-corner-officiel.jpg');
+    assert.strictEqual(ctx.sanitizeUrl('assets/ornement-baroque-or.png'), 'assets/ornement-baroque-or.png');
+    assert.strictEqual(ctx.sanitizeUrl('assets/../secrets.png'), '');
+    assert.strictEqual(ctx.sanitizeUrl('javascript:alert(1)'), '');
+
+    // 4. Couverture par défaut Grey Corner intègre le logo officiel et l'ornement baroque
+    const greyCode = fs.readFileSync(path.join(__dirname, '..', 'js', 'grey-corner-data.js'), 'utf8');
+    const wordCode = fs.readFileSync(path.join(__dirname, '..', 'js', 'word-importer.js'), 'utf8');
+    vm.runInContext(greyCode + '\n' + wordCode + '\n;this.__exp.GREY_CORNER_BRAND = GREY_CORNER_BRAND; this.__exp.WordMenuImporter = WordMenuImporter;', ctx);
+    assert.strictEqual(ctx.__exp.GREY_CORNER_BRAND.logoUrl, 'assets/logo-grey-corner-officiel.jpg');
+
+    const eng = new DocumentEngine();
+    eng.persistReady = false;
+    const coverFace = { id: 'test_cover', name: 'Test Couverture', bgColor: '#17191e', objects: [] };
+    ctx.__exp.WordMenuImporter.buildCoverSpread(coverFace, eng, {
+        brandTitle: 'GREY CORNER',
+        brandSub: 'café • SINCE 2024'
+    });
+    const covLogo = coverFace.objects.find(o => o.id === 'cov_logo');
+    const covOrnament = coverFace.objects.find(o => o.id === 'cov_ornament');
+    assert.ok(covLogo, 'cov_logo doit exister sur la couverture');
+    assert.strictEqual(covLogo.imageUrl, 'assets/logo-grey-corner-officiel.jpg');
+    assert.ok(covOrnament, 'cov_ornament doit exister sur la couverture');
+    assert.strictEqual(covOrnament.illustrationId, 'ornement_baroque_fleur_de_lys_or');
+});

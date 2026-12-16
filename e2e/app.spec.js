@@ -78,3 +78,46 @@ test('affichage plein écran PC : header, barre de contrôle PAO et boutons visi
     });
     expect(isOverflowing).toBe(false);
 });
+
+test('logo officiel Grey Corner et ornement baroque : affichage, pack et export canvas', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(String(e)));
+    await page.goto('index.html');
+
+    // 1. Logo officiel chargé dans la couverture
+    const logoImg = page.locator('#dom_cov_logo img');
+    await expect(logoImg).toBeVisible();
+    await expect.poll(async () => logoImg.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
+
+    // 2. Ornement baroque présent sur la couverture
+    await expect(page.locator('#dom_cov_ornament svg image')).toBeAttached();
+
+    // 3. Bascule Logo Officiel <-> Mode Texte depuis l'inspecteur
+    await page.locator('#dom_cov_logo').click();
+    await page.locator('#inspector-content [data-action="use-text-logo"]').click();
+    await expect(page.locator('#dom_cov_logo [data-logo-field="title"]')).toBeVisible();
+    await page.locator('#inspector-content [data-action="use-official-logo"]').click();
+    await expect(page.locator('#dom_cov_logo img')).toBeVisible();
+
+    // 4. Présence dans le Pack Illustrations (onglet Pack InDesign)
+    await page.locator('#tab-btn-illustrations').click();
+    await expect(page.locator('[data-action="add-illustration"][data-id="ornement_baroque_fleur_de_lys_or"]')).toBeVisible();
+    await expect(page.locator('[data-action="add-illustration"][data-id="logo_grey_corner_officiel"]')).toBeVisible();
+
+    // 5. Rendu export Haute Définition sans aucune image en échec et canvas non teinté (exportable PDF/PNG)
+    const exportCheck = await page.evaluate(async () => {
+        const res = await app.exporter.renderFaceToCanvas(app.currentFace, {
+            includeBleed: false,
+            includeCropMarks: false,
+            scalePxPerMm: 2
+        });
+        const dataUrl = res.canvas.toDataURL('image/png');
+        return {
+            failedImages: res.failedImages || [],
+            exportedOk: dataUrl.startsWith('data:image/png;base64,') && dataUrl.length > 5000
+        };
+    });
+    expect(exportCheck.failedImages).toEqual([]);
+    expect(exportCheck.exportedOk).toBe(true);
+    expect(errors).toEqual([]);
+});

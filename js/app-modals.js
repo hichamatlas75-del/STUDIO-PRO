@@ -763,7 +763,7 @@ Object.assign(InMenuStudioApp.prototype, {
                 <input type="text"
                        value="${escapeHTML(this.illustrationsSearchQuery || '')}"
                        data-input="search-illustrations" data-refresh-mobile="true"
-                       placeholder="Rechercher (olivier, filet, sceau, chef, café, vegan...)"
+                       placeholder="Rechercher (baroque, logo, olivier, filet, sceau, chef...)"
                        class="w-full bg-idInput border border-idBorder rounded-xl px-3 py-2.5 pl-8 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-pink-400">
                 <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-3 text-gray-400 text-xs"></i>
                 ${rawQuery ? `
@@ -893,8 +893,18 @@ Object.assign(InMenuStudioApp.prototype, {
                 </div>
             `;
         } else if (obj.type === 'logo') {
+            const hasLogoImg = Boolean(sanitizeUrl(obj.imageUrl));
             html += `
                 <div class="space-y-2">
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" data-action="use-official-logo" class="py-1.5 px-2 rounded border text-[11px] font-bold ${hasLogoImg ? 'bg-amber-600/30 border-amber-400 text-amber-200' : 'bg-idInput border-idBorder text-gray-200'}">
+                            <i class="fa-solid fa-crown mr-1 text-amber-400"></i>Logo Officiel
+                        </button>
+                        <button type="button" data-action="use-text-logo" class="py-1.5 px-2 rounded border text-[11px] font-bold ${!hasLogoImg ? 'bg-blue-600/30 border-blue-400 text-blue-200' : 'bg-idInput border-idBorder text-gray-200'}">
+                            <i class="fa-solid fa-font mr-1"></i>Mode Texte
+                        </button>
+                    </div>
+                    ${hasLogoImg ? '' : `
                     <div>
                         <label class="text-gray-400 text-[11px] block mb-1">Nom de l'établissement :</label>
                         <input type="text" value="${escapeHTML(obj.title || '')}" data-input="mobile-selected-prop" data-prop="title" class="w-full bg-idInput border border-idBorder rounded p-2 text-white font-bold">
@@ -903,6 +913,7 @@ Object.assign(InMenuStudioApp.prototype, {
                         <label class="text-gray-400 text-[11px] block mb-1">Sous-titre :</label>
                         <input type="text" value="${escapeHTML(obj.subtitle || '')}" data-input="mobile-selected-prop" data-prop="subtitle" class="w-full bg-idInput border border-idBorder rounded p-2 text-gray-300">
                     </div>
+                    `}
                 </div>
             `;
         } else if (obj.type === 'illustration') {

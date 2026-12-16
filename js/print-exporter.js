@@ -462,44 +462,93 @@ class PrintExporter {
                     ctx.restore();
                 }
                 else if (obj.type === 'logo') {
-                    const color = obj.color || '#c8a96a';
-                    const centerX = x + w / 2;
-                    const crestY = y + h * 0.28;
-                    const crestR = Math.max(2 * pxPerMm, h * 0.18);
+                    const safeLogoUrl = sanitizeUrl(obj.imageUrl);
+                    let drewLogoImage = false;
+                    if (safeLogoUrl) {
+                        try {
+                            const img = await this.loadImage(safeLogoUrl, 8000);
+                            const radPx = (obj.radius || 0) * pxPerMm;
+                            if (obj.shadow || obj.shadowBlur > 0) {
+                                ctx.save();
+                                applyShadowIfNeeded();
+                                this.roundRect(ctx, x, y, w, h, radPx);
+                                ctx.fillStyle = '#000000';
+                                ctx.fill();
+                                ctx.restore();
+                            }
+                            ctx.save();
+                            if (radPx > 0) {
+                                this.roundRect(ctx, x, y, w, h, radPx);
+                            } else {
+                                ctx.beginPath();
+                                ctx.rect(x, y, w, h);
+                            }
+                            ctx.clip();
+                            const imgRatio = img.width / img.height;
+                            const boxRatio = w / h;
+                            let drawW = w, drawH = h, drawX = x, drawY = y;
+                            if (imgRatio > boxRatio) {
+                                drawH = w / imgRatio;
+                                drawY = y + (h - drawH) / 2;
+                            } else {
+                                drawW = h * imgRatio;
+                                drawX = x + (w - drawW) / 2;
+                            }
+                            ctx.drawImage(img, drawX, drawY, drawW, drawH);
+                            ctx.restore();
+                            if (obj.borderWidth > 0 && obj.borderColor && obj.borderColor !== 'transparent') {
+                                this.roundRect(ctx, x, y, w, h, radPx);
+                                ctx.lineWidth = obj.borderWidth * (pxPerMm * 0.35);
+                                ctx.strokeStyle = obj.borderColor;
+                                ctx.stroke();
+                            }
+                            drewLogoImage = true;
+                        } catch (err) {
+                            if (obj.imageUrl) failedImages.push(obj.name || obj.imageUrl);
+                            console.warn('Erreur rendu logo image, repli typographique:', err);
+                        }
+                    }
 
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.rect(x, y, w, h);
-                    ctx.clip();
+                    if (!drewLogoImage) {
+                        const color = obj.color || '#c8a96a';
+                        const centerX = x + w / 2;
+                        const crestY = y + h * 0.28;
+                        const crestR = Math.max(2 * pxPerMm, h * 0.18);
 
-                    ctx.strokeStyle = color;
-                    ctx.fillStyle = color;
-                    ctx.lineWidth = Math.max(0.4 * pxPerMm, h * 0.018);
-                    ctx.beginPath();
-                    ctx.arc(centerX, crestY, crestR, 0, Math.PI * 2);
-                    ctx.stroke();
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.rect(x, y, w, h);
+                        ctx.clip();
 
-                    // Crossed cutlery vector emblem inside crest
-                    const ic = crestR * 0.46;
-                    ctx.lineCap = 'round';
-                    ctx.beginPath();
-                    ctx.moveTo(centerX - ic, crestY - ic);
-                    ctx.lineTo(centerX + ic, crestY + ic);
-                    ctx.moveTo(centerX + ic, crestY - ic);
-                    ctx.lineTo(centerX - ic, crestY + ic);
-                    ctx.stroke();
+                        ctx.strokeStyle = color;
+                        ctx.fillStyle = color;
+                        ctx.lineWidth = Math.max(0.4 * pxPerMm, h * 0.018);
+                        ctx.beginPath();
+                        ctx.arc(centerX, crestY, crestR, 0, Math.PI * 2);
+                        ctx.stroke();
 
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    const titleFont = obj.fontFamily || 'Cinzel';
-                    ctx.font = `700 ${Math.max(2.5 * pxPerMm, h * 0.22)}px "${titleFont}", serif`;
-                    ctx.fillText(obj.title ?? 'GREY CORNER', centerX, y + h * 0.65, Math.max(10, w - 2 * pxPerMm));
+                        // Crossed cutlery vector emblem inside crest
+                        const ic = crestR * 0.46;
+                        ctx.lineCap = 'round';
+                        ctx.beginPath();
+                        ctx.moveTo(centerX - ic, crestY - ic);
+                        ctx.lineTo(centerX + ic, crestY + ic);
+                        ctx.moveTo(centerX + ic, crestY - ic);
+                        ctx.lineTo(centerX - ic, crestY + ic);
+                        ctx.stroke();
 
-                    ctx.globalAlpha *= 0.85;
-                    ctx.font = `500 ${Math.max(1.8 * pxPerMm, h * 0.10)}px Montserrat, sans-serif`;
-                    // Même valeur par défaut que l'éditeur (WYSIWYG) ; un sous-titre vidé n'est pas réimprimé
-                    ctx.fillText(obj.subtitle ?? 'CAFÉ • SINCE 2024', centerX, y + h * 0.85, Math.max(10, w - 2 * pxPerMm));
-                    ctx.restore();
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        const titleFont = obj.fontFamily || 'Cinzel';
+                        ctx.font = `700 ${Math.max(2.5 * pxPerMm, h * 0.22)}px "${titleFont}", serif`;
+                        ctx.fillText(obj.title ?? 'GREY CORNER', centerX, y + h * 0.65, Math.max(10, w - 2 * pxPerMm));
+
+                        ctx.globalAlpha *= 0.85;
+                        ctx.font = `500 ${Math.max(1.8 * pxPerMm, h * 0.10)}px Montserrat, sans-serif`;
+                        // Même valeur par défaut que l'éditeur (WYSIWYG) ; un sous-titre vidé n'est pas réimprimé
+                        ctx.fillText(obj.subtitle ?? 'CAFÉ • SINCE 2024', centerX, y + h * 0.85, Math.max(10, w - 2 * pxPerMm));
+                        ctx.restore();
+                    }
                 }
                 else if (obj.type === 'dish_item') {
                     ctx.save();
@@ -766,7 +815,34 @@ class PrintExporter {
                     const item = typeof CanvaIllustrationsPack !== 'undefined'
                         ? (CanvaIllustrationsPack.getById(obj.svgKey || obj.illustrationId) || CanvaIllustrationsPack.getById('cutlery_crossed'))
                         : null;
-                    if (item) {
+                    if (item && item.imageSrc) {
+                        const safeSrc = sanitizeUrl(item.imageSrc);
+                        if (safeSrc) {
+                            try {
+                                const img = await this.loadImage(safeSrc, 8000);
+                                const imgRatio = img.width / img.height;
+                                const boxRatio = w / h;
+                                let drawW = w, drawH = h;
+                                if (imgRatio > boxRatio) {
+                                    drawH = w / imgRatio;
+                                } else {
+                                    drawW = h * imgRatio;
+                                }
+                                const flipH = obj.flipH ? -1 : 1;
+                                const flipV = obj.flipV ? -1 : 1;
+                                const illuRot = Number(obj.rotation ?? obj.rotate ?? 0);
+                                ctx.save();
+                                ctx.translate(x + w / 2, y + h / 2);
+                                if (flipH === -1 || flipV === -1) ctx.scale(flipH, flipV);
+                                if (illuRot) ctx.rotate((illuRot * Math.PI) / 180);
+                                ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+                                ctx.restore();
+                            } catch (err) {
+                                failedImages.push(item.name || safeSrc);
+                                console.warn('Erreur rendu illustration HD:', err);
+                            }
+                        }
+                    } else if (item) {
                         const svgString = CanvaIllustrationsPack.buildSVGString(item, {
                             color: obj.color || item.defaultColor || '#c8a96a',
                             opacity: obj.opacity !== undefined ? obj.opacity : 1,
@@ -1071,8 +1147,11 @@ class PrintExporter {
             }
 
             loadImage(url, timeoutMs = 15000) {
-                if (this.imageCache.has(url)) {
-                    return this.imageCache.get(url);
+                const resolvedUrl = (typeof INMENU_EMBEDDED_ASSETS !== 'undefined' && INMENU_EMBEDDED_ASSETS[url])
+                    ? INMENU_EMBEDDED_ASSETS[url]
+                    : url;
+                if (this.imageCache.has(resolvedUrl)) {
+                    return this.imageCache.get(resolvedUrl);
                 }
                 const promise = new Promise((resolve, reject) => {
                     const img = new Image();
@@ -1080,22 +1159,24 @@ class PrintExporter {
                     const timer = setTimeout(() => {
                         img.onload = img.onerror = null;
                         img.src = '';
-                        this.imageCache.delete(url);
+                        this.imageCache.delete(resolvedUrl);
                         reject(new Error(`Timeout image: ${url}`));
                     }, timeoutMs);
-                    img.crossOrigin = 'anonymous';
+                    if (!/^data:|^blob:/i.test(resolvedUrl)) {
+                        img.crossOrigin = 'anonymous';
+                    }
                     img.onload = () => {
                         clearTimeout(timer);
                         resolve(img);
                     };
                     img.onerror = (e) => {
                         clearTimeout(timer);
-                        this.imageCache.delete(url);
+                        this.imageCache.delete(resolvedUrl);
                         reject(e);
                     };
-                    img.src = url;
+                    img.src = resolvedUrl;
                 });
-                this.imageCache.set(url, promise);
+                this.imageCache.set(resolvedUrl, promise);
                 return promise;
             }
         }

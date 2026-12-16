@@ -29,6 +29,19 @@ const InDesignIllustrationsPack = {
         // 1. FILETS & ORNEMENTS ÉDITORIAUX INDESIGN (Rules, Flourishes, Vignettes)
         // ====================================================================
         {
+            id: 'ornement_baroque_fleur_de_lys_or',
+            name: 'Ornement Baroque Fleur de Lys Or',
+            category: 'ornements',
+            tags: ['ornement', 'baroque', 'fleur de lys', 'dore', 'or', 'gold', 'arabesque', 'separateur', 'luxe', 'royal', 'fleuron', 'volute', 'prestige', 'grey corner', 'illustration', 'titre'],
+            defaultW: 90,
+            defaultH: 30,
+            defaultColor: '#d4af37',
+            imageSrc: 'assets/ornement-baroque-or.png',
+            preserveOriginalColors: true,
+            viewBox: '0 0 1024 341',
+            svg: '<image href="assets/ornement-baroque-or.png" x="0" y="0" width="1024" height="341" preserveAspectRatio="xMidYMid meet"/>'
+        },
+        {
             id: 'indesign_rule_double',
             name: 'Filet Double InDesign (Épais & Fin)',
             category: 'ornements',
@@ -222,6 +235,19 @@ const InDesignIllustrationsPack = {
         // ====================================================================
         // 2. SCEAUX, BADGES & TIMBRES DE QUALITÉ (Stamps & Awards)
         // ====================================================================
+        {
+            id: 'logo_grey_corner_officiel',
+            name: 'Logo Officiel Grey Corner Café',
+            category: 'sceaux_badges',
+            tags: ['logo', 'officiel', 'grey corner', 'cafe', 'marque', 'embleme', 'blason', 'or', 'fes', 'sceau', 'prestige'],
+            defaultW: 54,
+            defaultH: 55,
+            defaultColor: '#c8a96a',
+            imageSrc: 'assets/logo-grey-corner-officiel.jpg',
+            preserveOriginalColors: true,
+            viewBox: '0 0 727 741',
+            svg: '<image href="assets/logo-grey-corner-officiel.jpg" x="0" y="0" width="727" height="741" preserveAspectRatio="xMidYMid meet"/>'
+        },
         {
             id: 'badge_fait_maison_pro',
             name: 'Sceau Circulaire Fait Maison Artisanal',

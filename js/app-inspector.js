@@ -718,20 +718,64 @@ Object.assign(InMenuStudioApp.prototype, {
             `;
         }
         else if (obj.type === 'logo') {
+            const safeLogoUrl = sanitizeUrl(obj.imageUrl);
+            const hasLogoImg = Boolean(safeLogoUrl);
             html += `
                 <div class="space-y-2.5 border-t border-idBorder pt-3">
-                    <div>
-                        <label class="text-gray-400 text-[11px] block mb-1">Nom de l'Établissement</label>
-                        <input type="text" value="${escapeHTML(obj.title || '')}" data-input="obj-prop" data-change="obj-prop" data-prop="title" class="w-full bg-idInput border border-idBorder rounded px-2 py-1 text-white font-bold">
+                    <div class="bg-idInput p-2.5 rounded border border-idBorder flex items-center space-x-2.5">
+                        <div class="w-11 h-11 rounded bg-black/50 border border-idBorder overflow-hidden flex items-center justify-center shrink-0">
+                            ${hasLogoImg
+                                ? `<img src="${escapeHTML(safeLogoUrl)}" alt="Logo" class="w-full h-full object-contain">`
+                                : '<i class="fa-solid fa-crown text-amber-400 text-base"></i>'}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-white text-xs truncate">${hasLogoImg ? 'Logo Officiel / Image' : 'Logo Typographique'}</div>
+                            <div class="text-[10px] text-amber-400 font-mono truncate">${escapeHTML(obj.title || 'GREY CORNER')}</div>
+                        </div>
                     </div>
-                    <div>
-                        <label class="text-gray-400 text-[11px] block mb-1">Sous-titre / Slogan</label>
-                        <input type="text" value="${escapeHTML(obj.subtitle || '')}" data-input="obj-prop" data-change="obj-prop" data-prop="subtitle" class="w-full bg-idInput border border-idBorder rounded px-2 py-1 text-white">
+
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button type="button" data-action="use-official-logo" class="px-2 py-1.5 rounded border text-[10.5px] font-semibold flex items-center justify-center space-x-1 transition ${hasLogoImg ? 'bg-amber-600/30 border-amber-400 text-amber-200' : 'bg-idInput border-idBorder text-gray-200 hover:bg-white/10'}">
+                            <i class="fa-solid fa-crown text-amber-400"></i>
+                            <span>Logo Officiel</span>
+                        </button>
+                        <button type="button" data-action="use-text-logo" class="px-2 py-1.5 rounded border text-[10.5px] font-semibold flex items-center justify-center space-x-1 transition ${!hasLogoImg ? 'bg-blue-600/30 border-blue-400 text-blue-200' : 'bg-idInput border-idBorder text-gray-200 hover:bg-white/10'}">
+                            <i class="fa-solid fa-font"></i>
+                            <span>Mode Texte</span>
+                        </button>
                     </div>
-                    <div>
-                        <label class="text-gray-400 text-[10px] block mb-1">Couleur Or / Emblème</label>
-                        <input type="color" value="${safeHex(obj.color, '#c8a96a')}" data-input="obj-prop" data-change="obj-prop" data-prop="color" class="w-full h-8 rounded bg-idInput border border-idBorder">
-                    </div>
+
+                    <label class="w-full py-1.5 px-2.5 bg-idInput hover:bg-white/10 border border-dashed border-amber-500/50 rounded text-[10.5px] text-amber-200 font-semibold flex items-center justify-center space-x-1.5 cursor-pointer transition">
+                        <i class="fa-solid fa-upload"></i>
+                        <span>Importer un autre logo (PNG / JPG)</span>
+                        <input type="file" accept="image/*" data-change="upload-photo" class="hidden">
+                    </label>
+
+                    ${hasLogoImg ? `
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="text-gray-400 text-[10px] block mb-1">Arrondi (mm)</label>
+                                <input type="number" min="0" step="0.5" value="${obj.radius ?? 0}" data-change="obj-prop" data-prop="radius" data-val-type="number" class="w-full bg-idInput border border-idBorder rounded px-2 py-1 text-white">
+                            </div>
+                            <div>
+                                <label class="text-gray-400 text-[10px] block mb-1">Opacité (%)</label>
+                                <input type="number" min="10" max="100" step="5" value="${Math.round((obj.opacity ?? 1) * 100)}" data-change="obj-prop" data-prop="opacity" data-val-type="opacity-pct" class="w-full bg-idInput border border-idBorder rounded px-2 py-1 text-white">
+                            </div>
+                        </div>
+                    ` : `
+                        <div>
+                            <label class="text-gray-400 text-[11px] block mb-1">Nom de l'Établissement</label>
+                            <input type="text" value="${escapeHTML(obj.title || '')}" data-input="obj-prop" data-change="obj-prop" data-prop="title" class="w-full bg-idInput border border-idBorder rounded px-2 py-1 text-white font-bold">
+                        </div>
+                        <div>
+                            <label class="text-gray-400 text-[11px] block mb-1">Sous-titre / Slogan</label>
+                            <input type="text" value="${escapeHTML(obj.subtitle || '')}" data-input="obj-prop" data-change="obj-prop" data-prop="subtitle" class="w-full bg-idInput border border-idBorder rounded px-2 py-1 text-white">
+                        </div>
+                        <div>
+                            <label class="text-gray-400 text-[10px] block mb-1">Couleur Or / Emblème</label>
+                            <input type="color" value="${safeHex(obj.color, '#c8a96a')}" data-input="obj-prop" data-change="obj-prop" data-prop="color" class="w-full h-8 rounded bg-idInput border border-idBorder">
+                        </div>
+                    `}
                 </div>
             `;
         }
@@ -854,6 +898,7 @@ Object.assign(InMenuStudioApp.prototype, {
             const item = typeof CanvaIllustrationsPack !== 'undefined' ? CanvaIllustrationsPack.getById(obj.svgKey || obj.illustrationId) : null;
             const illuColor = safeHex(obj.color, item ? (item.defaultColor || '#c8a96a') : '#c8a96a');
             const quickColors = ['#c8a96a', '#9a3412', '#1e293b', '#e11d48', '#059669', '#2563eb', '#ffffff', '#000000'];
+            const isRasterHd = Boolean(item && (item.preserveOriginalColors || item.imageSrc));
 
             html += `
                 <div class="space-y-3 border-t border-idBorder pt-3">
@@ -863,23 +908,30 @@ Object.assign(InMenuStudioApp.prototype, {
                         </div>
                         <div class="flex-1 min-w-0">
                             <div class="font-bold text-white text-xs truncate">${escapeHTML(item ? item.name : (obj.name || 'Illustration Canva'))}</div>
-                            <div class="text-[10px] text-amber-400 font-mono">Pack Vectoriel Canva</div>
+                            <div class="text-[10px] text-amber-400 font-mono">${isRasterHd ? 'Illustration HD Officielle' : 'Pack Vectoriel InDesign'}</div>
                         </div>
                     </div>
 
-                    <!-- Color Palette -->
-                    <div>
-                        <label class="text-gray-400 text-[10px] block mb-1">Couleur Principale :</label>
-                        <div class="flex items-center space-x-1.5 mb-2">
-                            <input type="color" value="${illuColor}" data-input="obj-prop" data-change="obj-prop" data-prop="color" data-refresh-inspector="true" class="w-8 h-8 rounded bg-idInput border border-idBorder cursor-pointer">
-                            <input type="text" value="${escapeHTML(obj.color || illuColor)}" data-change="obj-prop" data-prop="color" data-refresh-inspector="true" class="flex-1 bg-idInput border border-idBorder rounded px-2 py-1 font-mono text-xs text-white">
+                    ${isRasterHd ? `
+                        <div class="bg-amber-500/10 border border-amber-500/30 rounded p-2 text-[10px] text-amber-200">
+                            <i class="fa-solid fa-sparkles mr-1 text-amber-400"></i>
+                            Illustration HD en couleurs d'origine (or métallisé / marque officielle). Utilisez les contrôles de miroir, rotation et opacité ci-dessous.
                         </div>
-                        <div class="flex items-center space-x-1">
-                            ${quickColors.map(c => `
-                                <button type="button" data-action="set-obj-color" data-color="${c}" style="background-color: ${c};" class="w-5 h-5 rounded-full border border-gray-600 hover:scale-125 transition shrink-0" title="${c}"></button>
-                            `).join('')}
+                    ` : `
+                        <!-- Color Palette -->
+                        <div>
+                            <label class="text-gray-400 text-[10px] block mb-1">Couleur Principale :</label>
+                            <div class="flex items-center space-x-1.5 mb-2">
+                                <input type="color" value="${illuColor}" data-input="obj-prop" data-change="obj-prop" data-prop="color" data-refresh-inspector="true" class="w-8 h-8 rounded bg-idInput border border-idBorder cursor-pointer">
+                                <input type="text" value="${escapeHTML(obj.color || illuColor)}" data-change="obj-prop" data-prop="color" data-refresh-inspector="true" class="flex-1 bg-idInput border border-idBorder rounded px-2 py-1 font-mono text-xs text-white">
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                ${quickColors.map(c => `
+                                    <button type="button" data-action="set-obj-color" data-color="${c}" style="background-color: ${c};" class="w-5 h-5 rounded-full border border-gray-600 hover:scale-125 transition shrink-0" title="${c}"></button>
+                                `).join('')}
+                            </div>
                         </div>
-                    </div>
+                    `}
 
                     <!-- Flip & Rotate -->
                     <div>
@@ -1202,7 +1254,7 @@ Object.assign(InMenuStudioApp.prototype, {
     uploadPhotoFile(event) {
         const input = event.target;
         const file = input.files && input.files[0];
-        if (!file || !this.selectedObject || this.selectedObject.type !== 'photo') {
+        if (!file || !this.selectedObject || (this.selectedObject.type !== 'photo' && this.selectedObject.type !== 'logo')) {
             if (input) input.value = '';
             return;
         }

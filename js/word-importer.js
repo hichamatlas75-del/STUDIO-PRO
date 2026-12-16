@@ -3,6 +3,9 @@
  */
 class WordMenuImporter {
     static buildOfflinePhotoDataUrl(title, subtitle, bg1 = '#1f2937', bg2 = '#0f172a', accent = '#d4af37') {
+        const escXml = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const safeTitle = escXml(title);
+        const safeSubtitle = escXml(subtitle);
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">` +
             `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>` +
             `<rect width="600" height="400" fill="url(#g)"/>` +
@@ -11,8 +14,8 @@ class WordMenuImporter {
             `<circle cx="300" cy="155" r="46" fill="none" stroke="${accent}" stroke-width="1.8" stroke-opacity="0.7"/>` +
             `<circle cx="300" cy="155" r="34" fill="none" stroke="${accent}" stroke-width="1" stroke-dasharray="4 3" stroke-opacity="0.5"/>` +
             `<path d="M286 135 v22 M280 135 v12 a6 6 0 0 0 12 0 v-12 M286 157 v20 M314 135 c6 0 8 10 8 18 s-4 10-8 10 v14" stroke="${accent}" stroke-width="2.2" fill="none" stroke-linecap="round"/>` +
-            `<text x="300" y="245" text-anchor="middle" fill="${accent}" font-family="Georgia, serif" font-size="22" font-weight="bold" letter-spacing="3">${title}</text>` +
-            `<text x="300" y="278" text-anchor="middle" fill="#e5e7eb" font-family="sans-serif" font-size="13" opacity="0.85" letter-spacing="1">${subtitle}</text>` +
+            `<text x="300" y="245" text-anchor="middle" fill="${accent}" font-family="Georgia, serif" font-size="22" font-weight="bold" letter-spacing="3">${safeTitle}</text>` +
+            `<text x="300" y="278" text-anchor="middle" fill="#e5e7eb" font-family="sans-serif" font-size="13" opacity="0.85" letter-spacing="1">${safeSubtitle}</text>` +
             `</svg>`;
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
@@ -249,6 +252,12 @@ class WordMenuImporter {
         const brandTitle = options.brandTitle || 'GREY CORNER';
         const brandSub = options.brandSub || 'CAFÉ • RESTAURANT • SINCE 2024';
         const palette = options.palette || this.getThemePalette(themeKey);
+        const defaultOfficialLogo = (typeof GREY_CORNER_BRAND !== 'undefined' && GREY_CORNER_BRAND.logoUrl)
+            ? GREY_CORNER_BRAND.logoUrl
+            : 'assets/logo-grey-corner-officiel.jpg';
+        const logoUrl = options.logoUrl !== undefined
+            ? options.logoUrl
+            : (/grey\s*corner/i.test(brandTitle) ? defaultOfficialLogo : '');
 
         coverFace.bgColor = palette.coverBg;
         const allDishes = engine.dishesDB || [];
@@ -276,21 +285,30 @@ class WordMenuImporter {
                 bgColor: palette.frameBg, borderColor: palette.frameBorder, borderWidth: 1.5, radius: 4, opacity: 1
             },
             {
-                id: 'cov_logo', type: 'logo', name: 'Logo Couverture',
-                x: 205, y: 36, w: 100, h: 55,
+                id: 'cov_logo', type: 'logo', name: logoUrl ? 'Logo Officiel Couverture' : 'Logo Couverture',
+                x: logoUrl ? 222 : 205, y: logoUrl ? 24 : 36, w: logoUrl ? 66 : 100, h: logoUrl ? 67 : 55,
                 title: brandTitle, subtitle: brandSub,
+                imageUrl: logoUrl,
                 color: palette.accent, bgColor: 'transparent'
             },
             {
                 id: 'cov_photo', type: 'photo', name: 'Photo Couverture',
-                x: 200, y: 104, w: 110, h: 115,
+                x: 200, y: 100, w: 110, h: 114,
                 imageUrl: this.buildOfflinePhotoDataUrl('GREY CORNER CAFÉ', 'Créations Gourmandes & Produits Frais', '#292018', '#14110f', '#c5a059'),
                 caption: 'Créations Gourmandes & Produits Frais',
                 radius: 6, borderColor: palette.frameBorder, borderWidth: 1.5
             },
             {
+                id: 'cov_ornament', type: 'illustration', name: 'Ornement Baroque Fleur de Lys Or',
+                title: 'Ornement Baroque Fleur de Lys Or',
+                illustrationId: 'ornement_baroque_fleur_de_lys_or',
+                svgKey: 'ornement_baroque_fleur_de_lys_or',
+                x: 226, y: 220, w: 58, h: 19,
+                color: '#d4af37', opacity: 1, locked: false, visible: true
+            },
+            {
                 id: 'cov_footer_txt', type: 'text', name: 'Pied de Couverture',
-                x: 195, y: 238, w: 120, h: 32,
+                x: 195, y: 244, w: 120, h: 30,
                 text: 'CARTE & MENU DÉGUSTATION\nOuvert 7j/7 — Service continu',
                 fontFamily: 'Cinzel', fontSize: 11, color: palette.coverText, align: 'center', fontWeight: '600'
             },
